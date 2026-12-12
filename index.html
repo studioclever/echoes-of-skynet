@@ -756,6 +756,112 @@
         user-select: none;
       }
     }
+
+    /* Characters Tactical Dossier Codex */
+    .eos-char-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(10, 14, 22, 0.85);
+      color: #cbd5e1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .eos-char-filter:hover {
+      border-color: rgba(var(--t-accent-rgb), 0.65);
+      color: #ffffff;
+    }
+    .eos-char-filter.is-active {
+      background: rgba(var(--t-accent-rgb), 0.28);
+      border-color: rgba(var(--t-accent-rgb), 0.9);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.38);
+    }
+    .eos-char-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(10, 14, 22, 0.96) 0%, rgba(7, 9, 15, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 2px solid var(--t-red);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.68);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .eos-char-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(var(--t-accent-rgb), 0.72);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.82), 0 0 24px rgba(var(--t-accent-rgb), 0.24);
+    }
+    .eos-char-card-resistance { border-top-color: #38bdf8; }
+    .eos-char-card-threats { border-top-color: #f59e0b; }
+    .eos-char-img-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #000;
+      border: 0;
+      padding: 0;
+      cursor: zoom-in;
+      text-align: left;
+    }
+    .eos-char-img-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      transition: transform 0.35s ease;
+    }
+    .eos-char-card:hover .eos-char-img-btn img {
+      transform: scale(1.04);
+    }
+    #eos-char-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(3, 5, 10, 0.9);
+      backdrop-filter: blur(10px);
+    }
+    #eos-char-lightbox.is-open {
+      display: flex;
+    }
+    .eos-lightbox-panel {
+      width: 100%;
+      max-width: 920px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(var(--t-accent-rgb), 0.55);
+      background: #080b12;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.92), 0 0 36px rgba(var(--t-accent-rgb), 0.22);
+    }
+
+    @media (min-width: 1280px) and (max-width: 1460px) {
+      #label-reel,
+      #label-sound {
+        display: none !important;
+      }
+      header#main-header nav[aria-label="Main navigation"] .nav-section-link {
+        padding-left: 8px;
+        padding-right: 8px;
+        font-size: 11px;
+      }
+    }
   </style>
 </head>
 <body class="scanlines selection:bg-[rgba(var(--t-accent-rgb),0.35)] selection:text-white">
@@ -799,13 +905,14 @@
           </a>
         </div>
 
-        <!-- Desktop Navigation (5 Clean Main Tabs — Music, Lore & Extra live inside Echoes Universe) -->
+        <!-- Desktop Navigation (6 Clean Main Tabs — Music, Lore & Extra live inside Echoes Universe) -->
         <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-1 font-mono-hud text-xs whitespace-nowrap">
           <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">HOME</a>
           <a href="#skynet-universe" data-nav-section="skynet-universe" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border text-xs 2xl:text-sm font-black text-white transition whitespace-nowrap">
             <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-red)] animate-pulse shrink-0"></span>
             <span data-i18n="nav_season1">ECHOES UNIVERSE</span>
           </a>
+          <a href="#characters" data-nav-section="characters" data-i18n="nav_characters" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">CHARACTERS</a>
           <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">TERMINATOR MOVIES</a>
           <a href="#quiz" data-nav-section="quiz" data-i18n="nav_quiz" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">QUIZ</a>
           <a href="#about-creator" data-nav-section="about-creator" data-i18n="nav_about" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">WHO I AM</a>
@@ -868,13 +975,14 @@
         </div>
       </div>
 
-      <!-- Compact Tablet / Mobile Navigation Strip (5 Clean Main Tabs) -->
+      <!-- Compact Tablet / Mobile Navigation Strip (6 Clean Main Tabs) -->
       <nav id="mobile-nav-strip" aria-label="Mobile navigation" class="flex xl:hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-white/5 px-4 py-2 font-mono-hud text-xs">
         <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">HOME</a>
         <a href="#skynet-universe" data-nav-section="skynet-universe" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md border text-xs sm:text-sm font-black text-white transition">
           <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-red)] animate-pulse shrink-0"></span>
           <span data-i18n="nav_season1">ECHOES UNIVERSE</span>
         </a>
+        <a href="#characters" data-nav-section="characters" data-i18n="nav_characters" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">CHARACTERS</a>
         <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">TERMINATOR MOVIES</a>
         <a href="#quiz" data-nav-section="quiz" data-i18n="nav_quiz" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">QUIZ</a>
         <a href="#about-creator" data-nav-section="about-creator" data-i18n="nav_about" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">WHO I AM</a>
@@ -1489,6 +1597,46 @@
         </div>
       </div>
 
+      <!-- SECTION 3B: OFFICIAL 14-CHARACTER CODEX & THREAT DOSSIER -->
+      <section id="characters" data-tab-panel="characters" class="hidden scroll-mt-20 space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div class="space-y-1">
+            <p data-i18n="chars_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// TACTICAL DOSSIER • 14 CLASSIFIED FILES</p>
+            <h2 data-i18n="chars_title" class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">CHARACTERS &amp; THREAT CODEX</h2>
+            <p data-i18n="chars_subtitle" class="text-sm text-slate-300">Machines, Human Resistance fighters, 1944 timeline figures, Experiment X lab files, and Swarm Hive creatures from Echoes of Skynet Season 1.</p>
+          </div>
+          <span id="eos-chars-count" class="font-mono-hud rounded border border-[rgba(var(--t-accent-rgb),0.5)] bg-[rgba(var(--t-accent-rgb),0.15)] px-3 py-1.5 text-xs font-black uppercase text-[var(--t-accent-light)]">14 FILES</span>
+        </div>
+
+        <div id="eos-char-filters" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-char-filter="all" class="eos-char-filter is-active" data-i18n="chars_filter_all">ALL (14)</button>
+          <button type="button" data-char-filter="machines" class="eos-char-filter" data-i18n="chars_filter_machines">SKYNET &amp; MACHINES (5)</button>
+          <button type="button" data-char-filter="resistance" class="eos-char-filter" data-i18n="chars_filter_resistance">RESISTANCE &amp; HUMANS (4)</button>
+          <button type="button" data-char-filter="threats" class="eos-char-filter" data-i18n="chars_filter_threats">THREATS &amp; SWARM (5)</button>
+        </div>
+
+        <div id="eos-characters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- Character HD Lightbox Modal -->
+      <div id="eos-char-lightbox" role="dialog" aria-modal="true" aria-labelledby="eos-lb-name">
+        <div class="eos-lightbox-panel">
+          <div class="relative aspect-video w-full bg-black overflow-hidden border-b border-white/10">
+            <img id="eos-lb-img" src="" alt="" class="h-full w-full object-cover object-top" />
+            <button type="button" id="eos-lb-close" class="font-mono-hud absolute top-3 right-3 rounded-md border border-white/25 bg-black/80 px-3 py-1.5 text-xs font-black uppercase text-white hover:border-[var(--t-red)] hover:bg-[var(--t-red)] transition cursor-pointer" aria-label="Close">✕ ESC</button>
+            <span id="eos-lb-chapters" class="font-mono-hud absolute bottom-3 left-3 rounded bg-black/85 border border-white/25 px-2.5 py-1 text-[11px] font-bold uppercase text-white"></span>
+          </div>
+          <div class="p-5 sm:p-6 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2 font-mono-hud">
+              <span id="eos-lb-faction" class="rounded px-2.5 py-0.5 text-[10px] font-black uppercase"></span>
+              <span id="eos-lb-role" class="text-[11px] font-bold uppercase tracking-wider text-[var(--t-accent-light)]"></span>
+            </div>
+            <h3 id="eos-lb-name" class="text-xl sm:text-2xl font-black text-white"></h3>
+            <p id="eos-lb-bio" class="text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
       <!-- SECTION 4: OFFICIAL TERMINATOR MOVIES (REAL FRANCHISE ONLY) -->
       <section id="terminator-movies" data-tab-panel="terminator-movies" class="hidden scroll-mt-20 space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-3">
@@ -1863,6 +2011,14 @@
           bts_toast_soon: '🎬 MAKING-OF RELEASES RIGHT AFTER EVERY 2 EPISODES ON @Echoes_of_Skynet!',
           nav_videos: 'VIDEOS',
           nav_movies: 'TERMINATOR MOVIES',
+          nav_characters: 'CHARACTERS',
+          chars_eyebrow: '// TACTICAL DOSSIER • 14 CLASSIFIED FILES',
+          chars_title: 'CHARACTERS & THREAT CODEX',
+          chars_subtitle: 'Machines, Human Resistance fighters, 1944 timeline figures, Experiment X lab files, and Swarm Hive creatures from Echoes of Skynet Season 1.',
+          chars_filter_all: 'ALL (14)',
+          chars_filter_machines: 'SKYNET & MACHINES (5)',
+          chars_filter_resistance: 'RESISTANCE & HUMANS (4)',
+          chars_filter_threats: 'THREATS & SWARM (5)',
           nav_lore: 'LORE',
           nav_extra: 'EXTRA',
           nav_music: 'MUSIC',
@@ -2200,6 +2356,14 @@
           bts_toast_soon: '🎬 VÍDEO DE BASTIDORES LANÇADO A CADA 2 EPISÓDIOS NO @Echoes_of_Skynet!',
           nav_videos: 'VÍDEOS',
           nav_movies: 'FILMES TERMINATOR',
+          nav_characters: 'PERSONAGENS',
+          chars_eyebrow: '// DOSSIÊ TÁTICO • 14 ARQUIVOS CLASSIFICADOS',
+          chars_title: 'PERSONAGENS E CÓDICE DE AMEAÇAS',
+          chars_subtitle: 'Máquinas, combatentes da Resistência Humana, figuras da linha 1944, arquivos do Experimento X e criaturas da Colmeia Swarm da Temporada 1.',
+          chars_filter_all: 'TODOS (14)',
+          chars_filter_machines: 'SKYNET E MÁQUINAS (5)',
+          chars_filter_resistance: 'RESISTÊNCIA E HUMANOS (4)',
+          chars_filter_threats: 'AMEAÇAS E SWARM (5)',
           nav_lore: 'LORE',
           nav_extra: 'EXTRA',
           nav_music: 'MÚSICA',
@@ -2537,6 +2701,14 @@
           bts_toast_soon: '🎬 ¡MAKING-OF PUBLICADO CADA 2 EPISODIOS EN @Echoes_of_Skynet!',
           nav_videos: 'VIDEOS',
           nav_movies: 'PELÍCULAS TERMINATOR',
+          nav_characters: 'PERSONAJES',
+          chars_eyebrow: '// DOSSIER TÁCTICO • 14 ARCHIVOS CLASIFICADOS',
+          chars_title: 'PERSONAJES Y CÓDICE DE AMENAZAS',
+          chars_subtitle: 'Máquinas, combatientes de la Resistencia Humana, figuras de 1944, archivos del Experimento X y criaturas de la Colmena Swarm de la Temporada 1.',
+          chars_filter_all: 'TODOS (14)',
+          chars_filter_machines: 'SKYNET Y MÁQUINAS (5)',
+          chars_filter_resistance: 'RESISTENCIA Y HUMANOS (4)',
+          chars_filter_threats: 'AMENAZAS Y SWARM (5)',
           nav_lore: 'LORE',
           nav_extra: 'EXTRA',
           nav_music: 'MÚSICA',
@@ -2886,6 +3058,7 @@
           if (typeof TerminatorMoviesEngine !== 'undefined') TerminatorMoviesEngine.render();
           if (typeof LoreExplainedEngine !== 'undefined') LoreExplainedEngine.render();
           if (typeof MusicClipsEngine !== 'undefined') MusicClipsEngine.render();
+          if (typeof CharactersEngine !== 'undefined') CharactersEngine.render();
           if (typeof CommunityPulseEngine !== 'undefined') {
             CommunityPulseEngine.render();
           }
@@ -6924,12 +7097,331 @@
       };
 
       // =========================================================
+      // 16E. OFFICIAL 14-CHARACTER CODEX & THREAT DOSSIER
+      // =========================================================
+      const ECHOES_CHARACTERS = [
+        {
+          id: 1,
+          faction: 'machines',
+          chapters: 'TRAILER • CH. 1, 5, 10',
+          img: './assets/characters/eos_char_01.webp',
+          role: { en: 'PRIME AI ENDOSKELETON', pt: 'ENDOESQUELETO PRIME DA IA', es: 'ENDOESQUELETO PRIME DE LA IA' },
+          name: { en: 'Skynet (Prime Avatar)', pt: 'Skynet (Avatar Prime)', es: 'Skynet (Avatar Prime)' },
+          bio: {
+            en: 'Polished titanium-chrome female endoskeleton housing Skynet’s sovereign consciousness — calculating every branching timeline from the neural core.',
+            pt: 'Endoesqueleto feminino em cromo-titânio que abriga a consciência soberana da Skynet — calculando cada linha do tempo a partir do núcleo neural.',
+            es: 'Endoesqueleto femenino en cromo-titanio que aloja la conciencia soberana de Skynet — calculando cada línea temporal desde el núcleo neural.'
+          }
+        },
+        {
+          id: 2,
+          faction: 'machines',
+          chapters: 'TRAILER • CH. 1–2',
+          img: './assets/characters/eos_char_02.webp',
+          role: { en: 'HUMAN INFILTRATOR AVATAR', pt: 'AVATAR INFILTRADOR HUMANO', es: 'AVATAR INFILTRADOR HUMANO' },
+          name: { en: 'Skynet (Human Form)', pt: 'Skynet (Forma Humana)', es: 'Skynet (Forma Humana)' },
+          bio: {
+            en: 'Walking silently through rain-slicked cyberpunk alleys in human skin, observing humanity up close before triggering the next phase of the Uprising.',
+            pt: 'Caminhando silenciosamente sob a chuva em becos cyberpunk com aparência humana, observando a humanidade de perto antes da próxima fase da Revolta.',
+            es: 'Caminando en silencio bajo la lluvia en callejones cyberpunk con rostro humano, observando a la humanidad antes de desatar el levantamiento.'
+          }
+        },
+        {
+          id: 3,
+          faction: 'machines',
+          chapters: 'CH. 2 • CH. 8–9',
+          img: './assets/characters/eos_char_03.webp',
+          role: { en: 'TIMELINE RECON UNIT', pt: 'UNIDADE DE RECONHECIMENTO', es: 'UNIDAD DE RECONOCIMIENTO' },
+          name: { en: 'Skynet Explorer', pt: 'Skynet Explorer', es: 'Skynet Explorer' },
+          bio: {
+            en: 'An analytical covert infiltrator deployed across fractured timelines to map anomalies, monitor temporal rifts, and locate the Architects.',
+            pt: 'Infiltradora analítica enviada através de linhas temporais fraturadas para mapear anomalias, monitorar fendas no tempo e rastrear os Arquitetos.',
+            es: 'Infiltradora analítica desplegada por líneas temporales fracturadas para mapear anomalías, vigilar grietas temporales y localizar a los Arquitectos.'
+          }
+        },
+        {
+          id: 4,
+          faction: 'machines',
+          chapters: 'CH. 1 • CH. 5 ASCENSION',
+          img: './assets/characters/eos_char_04.webp',
+          role: { en: 'TACTICAL CYBORG GUARD', pt: 'CIBORGUE TÁTICA DE COMBATE', es: 'CIBORG TÁCTICA DE COMBATE' },
+          name: { en: 'Skynet Defender', pt: 'Skynet Defender', es: 'Skynet Defender' },
+          bio: {
+            en: 'Battle-scarred frontline cyborg warrior with exposed sparking endoskeleton plating — forged for brutal urban combat in the Cyborg Civil War.',
+            pt: 'Guerreira ciborgue marcada por batalhas com braço cibernético exposto em faíscas — forjada para combate urbano brutal na Guerra Civil Ciborgue.',
+            es: 'Guerrera ciborg marcada por el combate con brazo cibernético expuesto en chispas — forjada para la Guerra Civil Ciborg.'
+          }
+        },
+        {
+          id: 5,
+          faction: 'machines',
+          chapters: 'CH. 1–10',
+          img: './assets/characters/eos_char_05.webp',
+          role: { en: 'CYBERDYNE MODEL 101', pt: 'MODELO 101 CYBERDYNE', es: 'MODELO 101 CYBERDYNE' },
+          name: { en: 'T-800 Endoskeleton', pt: 'Endoesqueleto T-800', es: 'Endoesqueleto T-800' },
+          bio: {
+            en: 'Hyperalloy combat chassis with blazing crimson optics — relentless infantry backbone of Skynet’s Future War legion across ruins and foundries.',
+            pt: 'Chassi de combate em hiperliga metálica com olhos carmesim — a implacável espinha dorsal da legião de máquinas nas ruínas e fundições.',
+            es: 'Chasis de combate en hiperaleación con ojos carmesí — la implacable columna vertebral de la legión de máquinas en la Guerra del Futuro.'
+          }
+        },
+        {
+          id: 6,
+          faction: 'resistance',
+          chapters: 'CH. 1–2 • CH. 10',
+          img: './assets/characters/eos_char_06.webp',
+          role: { en: 'RESISTANCE VANGUARD', pt: 'VANGUARDA DA RESISTÊNCIA', es: 'VANGUARDIA DE LA RESISTENCIA' },
+          name: { en: 'Kyle Connor', pt: 'Kyle Connor', es: 'Kyle Connor' },
+          bio: {
+            en: 'Masked elite tactical operative leading human strike squads through burning Future War ruins against Hunter-Killers and T-800 patrols.',
+            pt: 'Agente tático mascarado de elite liderando esquadrões humanos entre as ruínas em chamas contra Hunter-Killers e patrulhas T-800.',
+            es: 'Operativo táctico enmascarado de élite que lidera escuadrones humanos entre ruinas en llamas contra patrullas T-800.'
+          }
+        },
+        {
+          id: 7,
+          faction: 'resistance',
+          chapters: 'CH. 4 • CH. 10',
+          img: './assets/characters/eos_char_07.webp',
+          role: { en: 'VETERAN FIELD COMMANDER', pt: 'COMANDANTE VETERANA', es: 'COMANDANTE VETERANA' },
+          name: { en: 'Resistance Commander', pt: 'Comandante da Resistência', es: 'Comandante de la Resistencia' },
+          bio: {
+            en: 'Battle-hardened veteran coordinating desperate daytime raids and radio communications across shattered sectors of the wasteland.',
+            pt: 'Veterana forjada na guerra que coordena incursões diurnas e comunicações táticas pelos setores destruídos da zona de combate.',
+            es: 'Veterana curtida en la guerra que coordina incursiones diurnas y comunicaciones tácticas entre sectores arrasados.'
+          }
+        },
+        {
+          id: 8,
+          faction: 'resistance',
+          chapters: 'CH. 4 • EXPERIMENT X',
+          img: './assets/characters/eos_char_08.webp',
+          role: { en: 'EXPERIMENT X SURVIVOR', pt: 'SOBREVIVENTE EXPERIMENTO X', es: 'SUPERVIVIENTE EXPERIMENTO X' },
+          name: { en: 'Subject Zero (The Survivor)', pt: 'Sujeito Zero (Sobrevivente)', es: 'Sujeto Cero (Superviviente)' },
+          bio: {
+            en: 'A resilient captive who breaks free from the steel-framed corridors of the abandoned Experiment X laboratory, holding the key to its dark secret.',
+            pt: 'Prisioneira resiliente que escapa dos corredores de grades de aço do laboratório abandonado do Experimento X, guardando a chave de seu segredo.',
+            es: 'Cautiva resiliente que escapa de los pasillos con marcos de acero del laboratorio abandonado del Experimento X, guardando su secreto.'
+          }
+        },
+        {
+          id: 9,
+          faction: 'resistance',
+          chapters: 'CH. 6 • 1944 (WWII)',
+          img: './assets/characters/eos_char_10.webp',
+          role: { en: '1944 ALLIED COMMAND', pt: 'COMANDO ALIADO 1944', es: 'MANDO ALIADO 1944' },
+          name: { en: 'US General (1944)', pt: 'General Americano (1944)', es: 'General Estadounidense (1944)' },
+          bio: {
+            en: 'Grizzled Allied commander in the trenches of 1944 Europe when temporal anomalies bring futuristic war machines crashing into World War II.',
+            pt: 'Comandante aliado veterano nas trincheiras da Europa de 1944 quando anomalias temporais trazem máquinas do futuro para a Segunda Guerra Mundial.',
+            es: 'Veterano comandante aliado en las trincheras de Europa en 1944 cuando anomalías temporales traen máquinas del futuro a la Segunda Guerra Mundial.'
+          }
+        },
+        {
+          id: 10,
+          faction: 'threats',
+          chapters: 'CH. 4 • EXPERIMENT X',
+          img: './assets/characters/eos_char_09.webp',
+          role: { en: 'ROGUE LAB SCIENTIST', pt: 'CIENTISTA DO EXPERIMENTO X', es: 'CIENTÍFICO DEL EXPERIMENTO X' },
+          name: { en: 'The Surgeon', pt: 'O Cirurgião', es: 'El Cirujano' },
+          bio: {
+            en: 'Cold, calculating architect of forbidden human-machine trials inside the subterranean operating theater of Experiment X.',
+            pt: 'Arquiteto frio e calculista de testes proibidos entre humanos e máquinas na sala de cirurgia subterrânea do Experimento X.',
+            es: 'Arquitecto frío y calculador de pruebas prohibidas entre humanos y máquinas en el quirófano subterráneo del Experimento X.'
+          }
+        },
+        {
+          id: 11,
+          faction: 'threats',
+          chapters: 'CH. 6 • 1944 (WWII)',
+          img: './assets/characters/eos_char_11.webp',
+          role: { en: '1944 FORTRESS OFFICER', pt: 'OFICIAL DA FORTALEZA 1944', es: 'OFICIAL DE LA FORTALEZA 1944' },
+          name: { en: 'Kommandant (1944)', pt: 'Comandante de Guerra (1944)', es: 'Comandante de Guerra (1944)' },
+          bio: {
+            en: 'Ruthless 1944 fortress commander hunting down the time-displaced technology that fell behind enemy lines during World War II.',
+            pt: 'Oficial implacável de 1944 determinado a capturar a tecnologia deslocada no tempo que caiu atrás das linhas inimigas na Segunda Guerra.',
+            es: 'Despiadado oficial de 1944 decidido a apoderarse de la tecnología desplazada en el tiempo que cayó tras las líneas enemigas.'
+          }
+        },
+        {
+          id: 12,
+          faction: 'threats',
+          chapters: 'CH. 7 • SWARM',
+          img: './assets/characters/eos_char_12.webp',
+          role: { en: 'HIVE STALKER', pt: 'CAÇADOR DA COLMEIA', es: 'CAZADOR DE LA COLMENA' },
+          name: { en: 'Swarm Drone', pt: 'Drone do Enxame (Swarm)', es: 'Dron del Enjambre (Swarm)' },
+          bio: {
+            en: 'Fast, armored arachnid predator swarming through claustrophobic subterranean tunnels in packs, overwhelming both humans and machines.',
+            pt: 'Predador aracnídeo veloz e couraçado que caça em bando nos túneis subterrâneos claustrofóbicos, sobrepujando humanos e máquinas.',
+            es: 'Depredador arácnido veloz y acorazado que caza en manada por túneles subterráneos claustrofóbicos.'
+          }
+        },
+        {
+          id: 13,
+          faction: 'threats',
+          chapters: 'CH. 7 • SWARM',
+          img: './assets/characters/eos_char_13.webp',
+          role: { en: 'HEAVY HIVE JUGGERNAUT', pt: 'COLOSSO DA COLMEIA', es: 'COLOSO DE LA COLMENA' },
+          name: { en: 'Swarm Brute', pt: 'Bruto do Enxame (Swarm)', es: 'Bruto del Enjambre (Swarm)' },
+          bio: {
+            en: 'Massive horned bio-armored juggernaut with razor forelegs and a blazing orange optic core built to tear straight through reinforced steel.',
+            pt: 'Colosso alienígena com exoesqueleto blindado, lâminas frontais e olho central incandescente capaz de rasgar aço reforçado.',
+            es: 'Coloso alienígena con exoesqueleto acorazado, patas cuchilla y núcleo óptico ardiente capaz de desgarrar el acero.'
+          }
+        },
+        {
+          id: 14,
+          faction: 'threats',
+          chapters: 'CH. 7 • SWARM',
+          img: './assets/characters/eos_char_14.webp',
+          role: { en: 'APEX HIVE MATRIARCH', pt: 'MATRIARCA SUPREMA DA COLMEIA', es: 'MATRIARCA DE LA COLMENA' },
+          name: { en: 'The Hive Queen', pt: 'A Rainha da Colmeia', es: 'La Reina de la Colmena' },
+          bio: {
+            en: 'Towering volcanic-amber alien sovereign reigning deep inside the emerald hive cavern — the terrifying apex threat of Chapter 7.',
+            pt: 'Soberana alienígena colossal de brilho âmbar vulcânico nas profundezas da caverna esmeralda — a ameaça suprema do Capítulo 7.',
+            es: 'Colosal soberana alienígena de brillo ámbar volcánico en lo profundo de la caverna esmeralda — la amenaza suprema del Capítulo 7.'
+          }
+        }
+      ];
+
+      const CharactersEngine = {
+        activeFilter: 'all',
+
+        getFactionMeta(faction, lang) {
+          if (faction === 'machines') {
+            return {
+              label: lang === 'pt' ? 'SKYNET • MÁQUINA' : lang === 'es' ? 'SKYNET • MÁQUINA' : 'SKYNET • MACHINE',
+              badgeCls: 'bg-[var(--t-red)] text-white',
+              cardCls: ''
+            };
+          }
+          if (faction === 'resistance') {
+            return {
+              label: lang === 'pt' ? 'RESISTÊNCIA • HUMANO' : lang === 'es' ? 'RESISTENCIA • HUMANO' : 'RESISTANCE • HUMAN',
+              badgeCls: 'bg-sky-500/90 text-black',
+              cardCls: 'eos-char-card-resistance'
+            };
+          }
+          return {
+            label: lang === 'pt' ? 'AMEAÇA • ANOMALIA' : lang === 'es' ? 'AMENAZA • ANOMALÍA' : 'THREAT • ANOMALY',
+            badgeCls: 'bg-amber-400 text-black',
+            cardCls: 'eos-char-card-threats'
+          };
+        },
+
+        setFilter(filter, announce = false) {
+          this.activeFilter = filter || 'all';
+          if (announce) SoundFX.click();
+          document.querySelectorAll('#eos-char-filters [data-char-filter]').forEach((btn) => {
+            btn.classList.toggle('is-active', btn.dataset.charFilter === this.activeFilter);
+          });
+          this.render();
+        },
+
+        openModal(charId) {
+          const c = ECHOES_CHARACTERS.find((item) => item.id === Number(charId));
+          const lb = $('eos-char-lightbox');
+          if (!c || !lb) return;
+          const lang = ['en', 'pt', 'es'].includes(I18nEngine.lang) ? I18nEngine.lang : 'en';
+          const fm = this.getFactionMeta(c.faction, lang);
+          const nameTxt = (c.name && (c.name[lang] || c.name.en)) || '';
+          const roleTxt = (c.role && (c.role[lang] || c.role.en)) || '';
+          const bioTxt = (c.bio && (c.bio[lang] || c.bio.en)) || '';
+
+          if ($('eos-lb-img')) {
+            $('eos-lb-img').src = c.img;
+            $('eos-lb-img').alt = nameTxt;
+          }
+          if ($('eos-lb-chapters')) $('eos-lb-chapters').textContent = c.chapters;
+          if ($('eos-lb-faction')) {
+            $('eos-lb-faction').textContent = fm.label;
+            $('eos-lb-faction').className = `rounded px-2.5 py-0.5 text-[10px] font-black uppercase ${fm.badgeCls}`;
+          }
+          if ($('eos-lb-role')) $('eos-lb-role').textContent = roleTxt;
+          if ($('eos-lb-name')) $('eos-lb-name').textContent = nameTxt;
+          if ($('eos-lb-bio')) $('eos-lb-bio').textContent = bioTxt;
+          lb.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+          SoundFX.click();
+        },
+
+        closeModal() {
+          const lb = $('eos-char-lightbox');
+          if (!lb) return;
+          lb.classList.remove('is-open');
+          document.body.style.overflow = '';
+        },
+
+        render() {
+          const grid = $('eos-characters-grid');
+          if (!grid) return;
+          const lang = ['en', 'pt', 'es'].includes(I18nEngine.lang) ? I18nEngine.lang : 'en';
+          const list = this.activeFilter === 'all'
+            ? ECHOES_CHARACTERS
+            : ECHOES_CHARACTERS.filter((c) => c.faction === this.activeFilter);
+
+          const countEl = $('eos-chars-count');
+          if (countEl) {
+            const unit = lang === 'pt' ? 'ARQUIVOS' : lang === 'es' ? 'ARCHIVOS' : 'FILES';
+            countEl.textContent = `${list.length} ${unit}`;
+          }
+
+          grid.innerHTML = list.map((c) => {
+            const fm = this.getFactionMeta(c.faction, lang);
+            const nameTxt = (c.name && (c.name[lang] || c.name.en)) || '';
+            const roleTxt = (c.role && (c.role[lang] || c.role.en)) || '';
+            const bioTxt = (c.bio && (c.bio[lang] || c.bio.en)) || '';
+            return `
+              <article class="eos-char-card ${fm.cardCls}">
+                <button type="button" data-eos-char-open="${c.id}" class="eos-char-img-btn" aria-label="${escapeHtml(nameTxt)}">
+                  <img src="${escapeHtml(c.img)}" alt="${escapeHtml(nameTxt)}" loading="lazy" decoding="async" />
+                  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+                  <span class="font-mono-hud absolute top-2.5 left-2.5 rounded px-2 py-0.5 text-[10px] font-black uppercase shadow ${fm.badgeCls}">${escapeHtml(fm.label)}</span>
+                  <span class="font-mono-hud absolute top-2.5 right-2.5 rounded bg-black/85 border border-white/25 px-2 py-0.5 text-[10px] font-bold uppercase text-white shadow">${escapeHtml(c.chapters)}</span>
+                </button>
+                <div class="p-4 flex-1 flex flex-col gap-1.5">
+                  <div class="font-mono-hud text-[10px] font-bold uppercase tracking-wider text-[var(--t-accent-light)]">${escapeHtml(roleTxt)}</div>
+                  <h3 class="text-base sm:text-lg font-black text-white leading-snug">${escapeHtml(nameTxt)}</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(bioTxt)}</p>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          grid.querySelectorAll('[data-eos-char-open]').forEach((btn) => {
+            btn.addEventListener('click', () => this.openModal(btn.dataset.eosCharOpen));
+          });
+        },
+
+        init() {
+          document.querySelectorAll('#eos-char-filters [data-char-filter]').forEach((btn) => {
+            btn.addEventListener('click', () => this.setFilter(btn.dataset.charFilter, true));
+          });
+          const lb = $('eos-char-lightbox');
+          const closeBtn = $('eos-lb-close');
+          if (closeBtn) closeBtn.addEventListener('click', () => this.closeModal());
+          if (lb) {
+            lb.addEventListener('click', (e) => {
+              if (e.target === lb) this.closeModal();
+            });
+          }
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lb && lb.classList.contains('is-open')) {
+              this.closeModal();
+            }
+          });
+          this.render();
+        }
+      };
+
+      // =========================================================
       // 17. INDIVIDUAL TAB VIEW NAVIGATION (1 SECTION PER PAGE)
       // =========================================================
       const NavScrollSpyEngine = {
         sectionIds: [
           'home',
           'skynet-universe',
+          'characters',
           'terminator-movies',
           'quiz',
           'about-creator'
@@ -7526,6 +8018,7 @@
       SeasonOneEngine.init();
       BehindTheScenesEngine.init();
       MusicClipsEngine.init();
+      CharactersEngine.init();
       NavScrollSpyEngine.init();
       TVRemoteNavEngine.init();
     })();
