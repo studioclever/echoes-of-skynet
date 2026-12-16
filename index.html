@@ -917,6 +917,18 @@
       pointer-events: none;
       z-index: 4;
     }
+    .eos-seg {
+      opacity: 0.10;
+      transition: opacity 0.28s ease, filter 0.28s ease;
+    }
+    .eos-seg.is-seg-prev {
+      opacity: 0.88;
+      filter: drop-shadow(0 0 4px rgba(125, 211, 252, 0.7));
+    }
+    .eos-seg.is-seg-next {
+      opacity: 1;
+      filter: drop-shadow(0 0 6px rgba(var(--t-accent-rgb), 0.9));
+    }
     .eos-route-line {
       fill: none;
       stroke-linecap: round;
@@ -935,6 +947,28 @@
       stroke-linecap: round;
       stroke-dasharray: 1.8 1.2;
       animation: eosRouteDash 16s linear infinite;
+    }
+    .eos-seg.is-seg-next .eos-seg-core {
+      stroke: var(--t-accent-light) !important;
+      stroke-width: 0.72 !important;
+    }
+    .eos-seg.is-seg-next .eos-seg-glow {
+      stroke: rgba(var(--t-accent-rgb), 0.45) !important;
+      stroke-width: 1.8 !important;
+    }
+    .eos-seg.is-seg-next .eos-seg-arrow {
+      fill: var(--t-accent-light) !important;
+    }
+    .eos-seg.is-seg-prev .eos-seg-core {
+      stroke: #bae6fd !important;
+      stroke-width: 0.62 !important;
+    }
+    .eos-seg.is-seg-prev .eos-seg-glow {
+      stroke: rgba(56, 189, 248, 0.34) !important;
+      stroke-width: 1.55 !important;
+    }
+    .eos-seg.is-seg-prev .eos-seg-arrow {
+      fill: #bae6fd !important;
     }
     @keyframes eosRouteDash {
       from { stroke-dashoffset: 48; }
@@ -977,27 +1011,27 @@
       width: 44px;
       height: 44px;
       border-radius: 999px;
-      border: 2px solid rgba(239, 35, 60, 0.9);
+      border: 2px solid rgba(239, 35, 60, 0.85);
       background: radial-gradient(circle at 32% 28%, rgba(88, 16, 26, 0.96) 0%, rgba(12, 14, 22, 0.97) 100%);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 16px rgba(239, 35, 60, 0.5);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.88), 0 0 12px rgba(239, 35, 60, 0.35);
       cursor: pointer;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
       padding: 0;
     }
     @media (min-width: 1024px) {
-      .eos-map-pin { width: 50px; height: 50px; border-width: 2.5px; }
+      .eos-map-pin { width: 48px; height: 48px; border-width: 2.5px; }
     }
     .eos-map-pin.is-dimmed {
-      opacity: 0.24;
-      filter: grayscale(0.7);
+      opacity: 0.22;
+      filter: grayscale(0.75);
     }
     .eos-map-pin-icon {
-      font-size: 19px;
+      font-size: 18px;
       line-height: 1;
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
     }
     @media (min-width: 1024px) {
-      .eos-map-pin-icon { font-size: 22px; }
+      .eos-map-pin-icon { font-size: 21px; }
     }
     .eos-map-pin-num {
       position: absolute;
@@ -1036,11 +1070,53 @@
       pointer-events: none;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
     }
+    .eos-map-rel-tag {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%) translateY(3px);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
+    }
+    .eos-map-pin.is-prev-neighbor {
+      z-index: 36;
+      border-color: #7dd3fc;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24), 0 0 18px rgba(56, 189, 248, 0.55);
+    }
+    .eos-map-pin.is-prev-neighbor .eos-map-rel-tag {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      background: rgba(7, 25, 42, 0.95);
+      border: 1px solid rgba(125, 211, 252, 0.8);
+      color: #bae6fd;
+    }
+    .eos-map-pin.is-next-neighbor {
+      z-index: 38;
+      border-color: var(--t-accent-light);
+      box-shadow: 0 0 0 3px rgba(var(--t-accent-rgb), 0.28), 0 0 22px rgba(var(--t-accent-rgb), 0.65);
+    }
+    .eos-map-pin.is-next-neighbor .eos-map-rel-tag {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      background: rgba(var(--t-accent-rgb), 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+    }
     /* Pin Era Color Variants */
     .eos-map-pin-live {
       border-color: #34d399;
       background: radial-gradient(circle at 32% 28%, rgba(6, 78, 59, 0.96) 0%, rgba(7, 18, 20, 0.97) 100%);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 20px rgba(16, 185, 129, 0.65);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.88), 0 0 16px rgba(16, 185, 129, 0.48);
     }
     .eos-map-pin-live .eos-map-pin-num { background: #10b981; color: #03150e; border-color: #a7f3d0; }
     .eos-map-pin-live .eos-map-pin-year { border-color: rgba(52, 211, 153, 0.65); color: #a7f3d0; }
@@ -1048,7 +1124,7 @@
     .eos-map-pin-jump {
       border-color: #38bdf8;
       background: radial-gradient(circle at 32% 28%, rgba(12, 74, 110, 0.96) 0%, rgba(7, 16, 28, 0.97) 100%);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 18px rgba(56, 189, 248, 0.6);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.88), 0 0 14px rgba(56, 189, 248, 0.45);
     }
     .eos-map-pin-jump .eos-map-pin-num { background: #0284c7; border-color: #bae6fd; }
     .eos-map-pin-jump .eos-map-pin-year { border-color: rgba(56, 189, 248, 0.65); color: #bae6fd; }
@@ -1056,7 +1132,7 @@
     .eos-map-pin-prehistoric {
       border-color: #fb923c;
       background: radial-gradient(circle at 32% 28%, rgba(124, 45, 18, 0.96) 0%, rgba(24, 12, 8, 0.97) 100%);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 18px rgba(249, 115, 22, 0.62);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.88), 0 0 14px rgba(249, 115, 22, 0.45);
     }
     .eos-map-pin-prehistoric .eos-map-pin-num { background: #ea580c; border-color: #fed7aa; }
     .eos-map-pin-prehistoric .eos-map-pin-year { border-color: rgba(251, 146, 60, 0.65); color: #fed7aa; }
@@ -1064,7 +1140,7 @@
     .eos-map-pin-gold {
       border-color: #fbbf24;
       background: radial-gradient(circle at 32% 28%, rgba(120, 53, 15, 0.96) 0%, rgba(22, 14, 6, 0.97) 100%);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 20px rgba(251, 191, 36, 0.65);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.88), 0 0 16px rgba(251, 191, 36, 0.48);
     }
     .eos-map-pin-gold .eos-map-pin-num { background: #d97706; border-color: #fef3c7; }
     .eos-map-pin-gold .eos-map-pin-year { border-color: rgba(251, 191, 36, 0.65); color: #fef3c7; }
@@ -1072,7 +1148,7 @@
     .eos-map-pin-swarm {
       border-color: #22c55e;
       background: radial-gradient(circle at 32% 28%, rgba(20, 83, 45, 0.96) 0%, rgba(6, 20, 12, 0.97) 100%);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 18px rgba(34, 197, 94, 0.62);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.88), 0 0 14px rgba(34, 197, 94, 0.45);
     }
     .eos-map-pin-swarm .eos-map-pin-num { background: #16a34a; border-color: #bbf7d0; }
     .eos-map-pin-swarm .eos-map-pin-year { border-color: rgba(34, 197, 94, 0.65); color: #bbf7d0; }
@@ -1080,36 +1156,49 @@
     .eos-map-pin-cosmic {
       border-color: #c084fc;
       background: radial-gradient(circle at 32% 28%, rgba(88, 28, 135, 0.96) 0%, rgba(18, 9, 32, 0.97) 100%);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 22px rgba(168, 85, 247, 0.72);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.88), 0 0 16px rgba(168, 85, 247, 0.52);
     }
     .eos-map-pin-cosmic .eos-map-pin-num { background: #9333ea; border-color: #e9d5ff; }
     .eos-map-pin-cosmic .eos-map-pin-year { border-color: rgba(192, 132, 252, 0.7); color: #e9d5ff; }
 
+    /* Subtle soft blink in the live site theme color (Red / Blue / Purple / Green / Rainbow) */
+    @keyframes eosThemeSoftBlink {
+      0%, 100% {
+        border-color: rgba(var(--t-accent-rgb), 0.72);
+        box-shadow: 0 0 0 3px rgba(var(--t-accent-rgb), 0.16), 0 0 14px rgba(var(--t-accent-rgb), 0.34);
+      }
+      50% {
+        border-color: var(--t-accent-light);
+        box-shadow: 0 0 0 6px rgba(var(--t-accent-rgb), 0.34), 0 0 26px rgba(var(--t-accent-rgb), 0.72);
+      }
+    }
     .eos-map-pin:hover,
-    .eos-map-pin:focus-visible {
+    .eos-map-pin:focus-visible,
+    .eos-map-pin.is-hovered {
       transform: translate(-50%, -50%) scale(1.18);
-      z-index: 44;
-      border-color: #ffffff;
+      z-index: 48;
       outline: none;
+      animation: eosThemeSoftBlink 1.9s ease-in-out infinite;
     }
     .eos-map-pin.is-active {
-      transform: translate(-50%, -50%) scale(1.24);
+      transform: translate(-50%, -50%) scale(1.16);
       z-index: 46;
-      border-color: #ffffff;
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35), 0 0 30px rgba(239, 35, 60, 0.85);
+      border-color: var(--t-accent-light);
+      box-shadow: 0 0 0 3px rgba(var(--t-accent-rgb), 0.25), 0 0 18px rgba(var(--t-accent-rgb), 0.5);
     }
-    .eos-map-pin.is-active::before {
+    .eos-map-pin.is-hovered::before,
+    .eos-map-pin:hover::before {
       content: "";
       position: absolute;
       inset: -7px;
       border-radius: 999px;
-      border: 2px solid #38bdf8;
-      animation: eosMapBeacon 1.85s ease-out infinite;
+      border: 1.5px solid var(--t-accent-light);
+      animation: eosMapSoftHalo 2.2s ease-out infinite;
       pointer-events: none;
     }
-    @keyframes eosMapBeacon {
-      0%   { transform: scale(0.88); opacity: 0.95; }
-      100% { transform: scale(1.55); opacity: 0; }
+    @keyframes eosMapSoftHalo {
+      0%   { transform: scale(0.92); opacity: 0.58; }
+      100% { transform: scale(1.48); opacity: 0; }
     }
     .eos-map-tooltip {
       position: absolute;
@@ -1117,10 +1206,10 @@
       left: 50%;
       transform: translateX(-50%) translateY(4px);
       background: rgba(5, 9, 17, 0.96);
-      border: 1px solid rgba(56, 189, 248, 0.65);
+      border: 1px solid rgba(var(--t-accent-rgb), 0.72);
       color: #f8fafc;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -1144,12 +1233,12 @@
     .eos-map-pin-right:hover .eos-map-tooltip,
     .eos-map-pin-right:focus-visible .eos-map-tooltip { transform: translateX(0) translateY(0); }
 
-    /* Pinned Top-Left Episode HUD Card + Companion Threat/Challenge Card */
+    /* Pinned Top-Left Episode HUD Card + Companion Threat/Challenge Card (clean gap before center crosshair at x=50%) */
     .eos-map-overlay-card {
       position: absolute;
-      top: 2.5%;
-      left: 2%;
-      width: min(352px, 31.5%);
+      top: 2.2%;
+      left: 1.5%;
+      width: min(322px, 27.2%);
       z-index: 40;
       border-radius: 12px;
       overflow: hidden;
@@ -1174,9 +1263,9 @@
     }
     .eos-map-threat-card {
       position: absolute;
-      top: 2.5%;
-      left: calc(2% + min(352px, 31.5%) + 12px);
-      width: min(218px, 17.5%);
+      top: 2.2%;
+      left: calc(1.5% + min(322px, 27.2%) + 10px);
+      width: min(198px, 16%);
       z-index: 38;
       border-radius: 12px;
       overflow: hidden;
@@ -7987,10 +8076,10 @@
         {
           id: 0,
           epIndex: 0,
-          x: 44,
-          y: 83,
-          icon: '🔴',
-          year: '2029',
+          x: 50,
+          y: 50,
+          icon: '🎯',
+          year: 'TRAILER',
           era: 'future',
           pinTone: 'live',
           isJump: false,
@@ -8361,7 +8450,8 @@
       ];
 
       const TimelineMapEngine = {
-        activeId: 1,
+        activeId: 0,
+        hoveredId: null,
         activeFilter: 'all',
         tourTimer: null,
 
@@ -8380,6 +8470,7 @@
           if (this.tourTimer) {
             clearInterval(this.tourTimer);
             this.tourTimer = null;
+            this.updateRouteHighlight();
           }
           const lbl = $('label-eos-map-tour');
           const btn = $('btn-eos-map-tour');
@@ -8396,6 +8487,7 @@
           this.activeFilter = filter || 'all';
           if (announce) SoundFX.click();
           this.stopTour();
+          this.hoveredId = null;
           document.querySelectorAll('#eos-map-era-filters [data-era-filter]').forEach((btn) => {
             btn.classList.toggle('is-active', btn.dataset.eraFilter === this.activeFilter);
           });
@@ -8409,9 +8501,20 @@
         selectNode(id) {
           const total = EOS_MAP_NODES.length;
           const nextId = ((Number(id) % total) + total) % total;
-          if (nextId === this.activeId && document.querySelector('#eos-map-overlay-card .eos-map-overlay-card')) return;
+          const alreadyRendered = nextId === this.activeId && document.querySelector('#eos-map-overlay-card .eos-map-overlay-card');
           this.activeId = nextId;
-          this.updateOverlay();
+          if (!alreadyRendered) {
+            this.updateOverlay();
+          } else {
+            this.updateRouteHighlight();
+          }
+        },
+
+        setHovered(id) {
+          const nextHover = (id === null || id === undefined) ? null : Number(id);
+          if (nextHover === this.hoveredId) return;
+          this.hoveredId = nextHover;
+          this.updateRouteHighlight();
         },
 
         stepNode(delta) {
@@ -8421,6 +8524,44 @@
           const nextIdx = curIdx < 0 ? 0 : (curIdx + delta + list.length) % list.length;
           this.activeId = list[nextIdx].id;
           this.updateOverlay();
+        },
+
+        updateRouteHighlight() {
+          const svgEl = $('eos-map-svg');
+          const pinsEl = $('eos-map-pins');
+          const focusId = this.hoveredId !== null ? this.hoveredId : (this.tourTimer ? this.activeId : null);
+          const prevId = (focusId !== null && focusId > 0) ? focusId - 1 : null;
+          const nextId = (focusId !== null && focusId < EOS_MAP_NODES.length - 1) ? focusId + 1 : null;
+
+          if (svgEl) {
+            svgEl.querySelectorAll('.eos-seg').forEach((seg) => {
+              const from = Number(seg.dataset.segFrom);
+              const to = Number(seg.dataset.segTo);
+              const isPrev = focusId !== null && to === focusId && from === prevId;
+              const isNext = focusId !== null && from === focusId && to === nextId;
+              seg.classList.toggle('is-seg-prev', isPrev);
+              seg.classList.toggle('is-seg-next', isNext);
+            });
+          }
+
+          if (pinsEl) {
+            const l = this.getLang();
+            const prevTxt = l === 'pt' ? '◀ ANT' : l === 'es' ? '◀ ANT' : '◀ PREV';
+            const nextTxt = l === 'pt' ? 'PRÓX ▶' : l === 'es' ? 'SIG ▶' : 'NEXT ▶';
+            pinsEl.querySelectorAll('[data-eos-map-id]').forEach((btn) => {
+              const nid = Number(btn.dataset.eosMapId);
+              const isHov = focusId !== null && nid === focusId;
+              const isPrevN = prevId !== null && nid === prevId;
+              const isNextN = nextId !== null && nid === nextId;
+              btn.classList.toggle('is-hovered', isHov);
+              btn.classList.toggle('is-prev-neighbor', isPrevN);
+              btn.classList.toggle('is-next-neighbor', isNextN);
+              const tag = btn.querySelector('.eos-map-rel-tag');
+              if (tag) {
+                tag.textContent = isPrevN ? prevTxt : isNextN ? nextTxt : '';
+              }
+            });
+          }
         },
 
         buildSvgRoutes() {
@@ -8443,98 +8584,45 @@
             const L = 19, W = 10;
             const b1x = px0 - (ux * L - nx * W) / 16, b1y = py0 - (uy * L - ny * W) / 9;
             const b2x = px0 - (ux * L + nx * W) / 16, b2y = py0 - (uy * L + ny * W) / 9;
-            return `<polygon points="${px0.toFixed(2)},${py0.toFixed(2)} ${b1x.toFixed(2)},${b1y.toFixed(2)} ${b2x.toFixed(2)},${b2y.toFixed(2)}" fill="${fill}" stroke="#04070d" stroke-width="0.22" />`;
+            return `<polygon class="eos-seg-arrow" points="${px0.toFixed(2)},${py0.toFixed(2)} ${b1x.toFixed(2)},${b1y.toFixed(2)} ${b2x.toFixed(2)},${b2y.toFixed(2)}" fill="${fill}" stroke="#04070d" stroke-width="0.22" />`;
           };
 
-          const showFuture = this.activeFilter === 'all' || this.activeFilter === 'future';
-          const showJumps = this.activeFilter === 'all' || this.activeFilter === 'jumps';
-          const showCosmic = this.activeFilter === 'all' || this.activeFilter === 'cosmic';
+          // Exactly 10 ordered sequential transitions (0->1 ... 9->10), 90% transparent until hovered
+          const segments = [
+            { from: 0, to: 1, cx: 58, cy: 48, cls: 'eos-route-line',   color: '#ff4d6d', glow: 'rgba(239,35,60,0.34)' },
+            { from: 1, to: 2, cx: 66, cy: 62, cls: 'eos-route-line',   color: '#ff4d6d', glow: 'rgba(239,35,60,0.34)' },
+            { from: 2, to: 3, cx: 36, cy: 92, cls: 'eos-route-jump',   color: '#38bdf8', glow: 'rgba(56,189,248,0.30)' },
+            { from: 3, to: 4, cx: 44, cy: 72, cls: 'eos-route-jump',   color: '#fb923c', glow: 'rgba(251,146,60,0.30)' },
+            { from: 4, to: 5, cx: 82, cy: 56, cls: 'eos-route-line',   color: '#fbbf24', glow: 'rgba(251,191,36,0.34)' },
+            { from: 5, to: 6, cx: 60, cy: 86, cls: 'eos-route-jump',   color: '#38bdf8', glow: 'rgba(56,189,248,0.30)' },
+            { from: 6, to: 7, cx: 58, cy: 95, cls: 'eos-route-jump',   color: '#22c55e', glow: 'rgba(34,197,94,0.30)' },
+            { from: 7, to: 8, cx: 72, cy: 52, cls: 'eos-route-cosmic', color: '#c084fc', glow: 'rgba(168,85,247,0.34)' },
+            { from: 8, to: 9, cx: 57, cy: 54, cls: 'eos-route-jump',   color: '#7dd3fc', glow: 'rgba(56,189,248,0.32)' },
+            { from: 9, to: 10, cx: 77, cy: 48, cls: 'eos-route-cosmic', color: '#e879f9', glow: 'rgba(192,132,252,0.36)' }
+          ];
 
-          const opFuture = showFuture ? 1 : 0.14;
-          const opJumps = showJumps ? 1 : 0.14;
-          const opCosmic = showCosmic ? 1 : 0.14;
-
-          // Chronological Future War links (Crimson)
-          const f01 = makeQuad(p[0], p[1], 53, 66);
-          const f12 = makeQuad(p[1], p[2], 64, 62);
-          const f45 = makeQuad(p[4], p[5], 82, 56);
-
-          // Temporal Jump curved arcs (Electric Cyan)
-          const j23 = makeQuad(p[2], p[3], 36, 93);
-          const j34 = makeQuad(p[3], p[4], 44, 70);
-          const j56 = makeQuad(p[5], p[6], 62, 89);
-          const j67 = makeQuad(p[6], p[7], 58, 96);
-          const j89 = makeQuad(p[8], p[9], 56, 52);
-
-          // Cosmic & Convergence arcs (Violet Plasma & Gold)
-          const c78 = makeQuad(p[7], p[8], 72, 52);
-          const c910 = makeQuad(p[9], p[10], 77, 48);
-          const c810 = makeQuad(p[8], p[10], 76, 17);
-
-          // Faint multiverse pull beams into Omega Pin 10
-          const pull3 = makeQuad(p[3], p[10], 54, 48);
-          const pull5 = makeQuad(p[5], p[10], 92, 34);
+          const segsHtml = segments.map((s) => {
+            const a = p[s.from], b = p[s.to];
+            const d = makeQuad(a, b, s.cx, s.cy);
+            return `
+              <g class="eos-seg" data-seg-from="${s.from}" data-seg-to="${s.to}">
+                <path d="${d}" class="${s.cls} eos-seg-glow" stroke="${s.glow}" stroke-width="1.4" />
+                <path d="${d}" class="${s.cls} eos-seg-core" stroke="${s.color}" stroke-width="0.54" />
+                ${makeQuadArrow(a, b, s.cx, s.cy, s.color, 0.56)}
+              </g>
+            `;
+          }).join('');
 
           svgEl.innerHTML = `
             <defs>
               <radialGradient id="eosOmegaGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#c084fc" stop-opacity="0.62" />
-                <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22" />
+                <stop offset="0%" stop-color="#c084fc" stop-opacity="0.48" />
+                <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.16" />
                 <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
               </radialGradient>
             </defs>
-            <circle cx="${p[10].x}" cy="${p[10].y}" r="8.5" fill="url(#eosOmegaGlow)" opacity="${opCosmic}" />
-
-            <!-- Multiverse echo pull lines to Omega Convergence -->
-            <g opacity="${(opCosmic * 0.32).toFixed(2)}">
-              <path d="${pull3}" fill="none" stroke="#c084fc" stroke-width="0.32" stroke-dasharray="0.8 1.5" />
-              <path d="${pull5}" fill="none" stroke="#fbbf24" stroke-width="0.35" stroke-dasharray="0.8 1.4" />
-            </g>
-
-            <!-- Future War Chronological Paths (Crimson) -->
-            <g opacity="${opFuture}">
-              <path d="${f01}" class="eos-route-line" stroke="rgba(239,35,60,0.34)" stroke-width="1.35" />
-              <path d="${f01}" class="eos-route-line" stroke="#ef233c" stroke-width="0.52" />
-              <path d="${f12}" class="eos-route-line" stroke="rgba(239,35,60,0.34)" stroke-width="1.35" />
-              <path d="${f12}" class="eos-route-line" stroke="#ef233c" stroke-width="0.52" />
-              <path d="${f45}" class="eos-route-line" stroke="rgba(251,191,36,0.32)" stroke-width="1.35" />
-              <path d="${f45}" class="eos-route-line" stroke="#fbbf24" stroke-width="0.55" />
-              ${makeQuadArrow(p[0], p[1], 53, 66, '#ff4d6d', 0.56)}
-              ${makeQuadArrow(p[1], p[2], 64, 62, '#ff4d6d', 0.55)}
-              ${makeQuadArrow(p[4], p[5], 82, 56, '#fbbf24', 0.56)}
-            </g>
-
-            <!-- Temporal Jump Arcs (Electric Cyan) -->
-            <g opacity="${opJumps}">
-              <path d="${j23}" class="eos-route-jump" stroke="rgba(56,189,248,0.28)" stroke-width="1.45" />
-              <path d="${j23}" class="eos-route-jump" stroke="#38bdf8" stroke-width="0.55" />
-              <path d="${j34}" class="eos-route-jump" stroke="rgba(251,146,60,0.28)" stroke-width="1.3" />
-              <path d="${j34}" class="eos-route-jump" stroke="#fb923c" stroke-width="0.48" />
-              <path d="${j56}" class="eos-route-jump" stroke="rgba(56,189,248,0.28)" stroke-width="1.4" />
-              <path d="${j56}" class="eos-route-jump" stroke="#38bdf8" stroke-width="0.52" />
-              <path d="${j67}" class="eos-route-jump" stroke="rgba(34,197,94,0.28)" stroke-width="1.35" />
-              <path d="${j67}" class="eos-route-jump" stroke="#22c55e" stroke-width="0.5" />
-              <path d="${j89}" class="eos-route-jump" stroke="rgba(56,189,248,0.3)" stroke-width="1.35" />
-              <path d="${j89}" class="eos-route-jump" stroke="#7dd3fc" stroke-width="0.52" />
-              ${makeQuadArrow(p[2], p[3], 36, 93, '#38bdf8', 0.55)}
-              ${makeQuadArrow(p[3], p[4], 44, 70, '#fb923c', 0.58)}
-              ${makeQuadArrow(p[5], p[6], 62, 89, '#38bdf8', 0.54)}
-              ${makeQuadArrow(p[6], p[7], 58, 96, '#22c55e', 0.56)}
-              ${makeQuadArrow(p[8], p[9], 56, 52, '#7dd3fc', 0.54)}
-            </g>
-
-            <!-- Cosmic & Convergence Paths (Violet Plasma) -->
-            <g opacity="${opCosmic}">
-              <path d="${c78}" class="eos-route-cosmic" stroke="rgba(168,85,247,0.34)" stroke-width="1.45" />
-              <path d="${c78}" class="eos-route-cosmic" stroke="#c084fc" stroke-width="0.55" />
-              <path d="${c910}" class="eos-route-cosmic" stroke="rgba(192,132,252,0.34)" stroke-width="1.45" />
-              <path d="${c910}" class="eos-route-cosmic" stroke="#e879f9" stroke-width="0.55" />
-              <path d="${c810}" class="eos-route-cosmic" stroke="rgba(192,132,252,0.38)" stroke-width="1.5" />
-              <path d="${c810}" class="eos-route-cosmic" stroke="#c084fc" stroke-width="0.6" />
-              ${makeQuadArrow(p[7], p[8], 72, 52, '#c084fc', 0.56)}
-              ${makeQuadArrow(p[9], p[10], 77, 48, '#e879f9', 0.56)}
-              ${makeQuadArrow(p[8], p[10], 76, 17, '#c084fc', 0.55)}
-            </g>
+            <circle cx="${p[10].x}" cy="${p[10].y}" r="8.2" fill="url(#eosOmegaGlow)" />
+            ${segsHtml}
           `;
         },
 
@@ -8568,6 +8656,8 @@
               btn.className = `inline-flex items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 shrink-0 transition cursor-pointer ${isAct ? activeCls : idleCls}`;
             });
           }
+
+          this.updateRouteHighlight();
 
           if (!overlayEl) return;
           const node = EOS_MAP_NODES.find((n) => n.id === this.activeId) || EOS_MAP_NODES[0];
@@ -8640,7 +8730,7 @@
                 <span class="font-mono-hud absolute top-2 left-2 rounded bg-black/85 border border-white/25 px-2 py-0.5 text-[10px] font-bold text-white">${node.icon} ${String(node.id).padStart(2, '0')}/10 • ${escapeHtml(node.year)}</span>
                 ${ep.duration ? `<span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-2 py-0.5 text-[10px] font-bold text-white">${escapeHtml(ep.duration)}</span>` : ''}
               </a>
-              <div class="p-3.5 space-y-2">
+              <div class="p-3 space-y-1.5">
                 <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
                   <span class="rounded px-2 py-0.5 text-[9px] font-black uppercase tracking-wider bg-[var(--t-red)] text-white">${escapeHtml(ep.code)}</span>
                   <span class="rounded px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${statusCls}">${escapeHtml(statusText)}</span>
@@ -8648,7 +8738,7 @@
                 <div class="eos-map-jump-banner ${node.era === 'cosmic' ? 'is-cosmic' : ''}">
                   <span class="truncate">${escapeHtml(jumpText)}</span>
                 </div>
-                <h3 class="text-sm lg:text-[15px] font-black text-white leading-snug">${escapeHtml(titleText)}</h3>
+                <h3 class="text-sm font-black text-white leading-snug">${escapeHtml(titleText)}</h3>
                 <div class="font-mono-hud text-[10px] font-bold uppercase text-sky-300 truncate">${node.icon} ${escapeHtml(placeText)}</div>
                 <p class="text-[11px] text-slate-300 leading-snug">${escapeHtml(summaryText)}</p>
                 <div class="pt-1">
@@ -8699,6 +8789,7 @@
             const shortEpTitle = this.loc(ep.title).replace(/^ECHOES OF SKYNET:\s*/i, '');
             return `
               <button type="button" data-eos-map-id="${node.id}" style="left:${node.x}%;top:${node.y}%;" class="eos-map-pin ${toneCls} ${edgeCls} ${isAct ? 'is-active' : ''} ${isDim ? 'is-dimmed' : ''}" aria-label="${escapeHtml(ep.code)} (${escapeHtml(node.year)}) — ${escapeHtml(shortEpTitle)}">
+                <span class="eos-map-rel-tag" aria-hidden="true"></span>
                 <span class="eos-map-pin-icon" aria-hidden="true">${node.icon}</span>
                 <span class="eos-map-pin-num">${numStr}</span>
                 <span class="eos-map-pin-year">${escapeHtml(node.year)}</span>
@@ -8727,10 +8818,44 @@
             pinsEl.addEventListener('mouseover', (e) => {
               const pin = e.target.closest('[data-eos-map-id]');
               if (pin) {
+                const nid = Number(pin.dataset.eosMapId);
                 this.stopTour();
-                this.selectNode(Number(pin.dataset.eosMapId));
+                this.hoveredId = nid;
+                this.selectNode(nid);
               }
             });
+            pinsEl.addEventListener('mouseout', (e) => {
+              const pin = e.target.closest('[data-eos-map-id]');
+              if (!pin) return;
+              const toPin = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('#eos-map-pins [data-eos-map-id]') : null;
+              if (!toPin) this.setHovered(null);
+            });
+            pinsEl.addEventListener('focusin', (e) => {
+              const pin = e.target.closest('[data-eos-map-id]');
+              if (pin) {
+                const nid = Number(pin.dataset.eosMapId);
+                this.hoveredId = nid;
+                this.selectNode(nid);
+              }
+            });
+            pinsEl.addEventListener('focusout', (e) => {
+              const toPin = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('#eos-map-pins [data-eos-map-id]') : null;
+              if (!toPin) this.setHovered(null);
+            });
+          }
+
+          const stripEl = $('eos-map-strip');
+          if (stripEl) {
+            stripEl.addEventListener('mouseover', (e) => {
+              const btn = e.target.closest('[data-eos-map-id]');
+              if (btn) {
+                const nid = Number(btn.dataset.eosMapId);
+                this.stopTour();
+                this.hoveredId = nid;
+                this.selectNode(nid);
+              }
+            });
+            stripEl.addEventListener('mouseleave', () => this.setHovered(null));
           }
 
           document.addEventListener('click', (e) => {
@@ -8738,15 +8863,17 @@
             if (btn) {
               SoundFX.click();
               this.stopTour();
-              this.selectNode(Number(btn.dataset.eosMapId));
+              const nid = Number(btn.dataset.eosMapId);
+              this.hoveredId = nid;
+              this.selectNode(nid);
             }
           });
 
           const btnPrev = $('btn-eos-map-prev');
           const btnNext = $('btn-eos-map-next');
           const btnTour = $('btn-eos-map-tour');
-          if (btnPrev) btnPrev.addEventListener('click', () => { SoundFX.click(); this.stopTour(); this.stepNode(-1); });
-          if (btnNext) btnNext.addEventListener('click', () => { SoundFX.click(); this.stopTour(); this.stepNode(1); });
+          if (btnPrev) btnPrev.addEventListener('click', () => { SoundFX.click(); this.stopTour(); this.stepNode(-1); this.hoveredId = this.activeId; this.updateRouteHighlight(); });
+          if (btnNext) btnNext.addEventListener('click', () => { SoundFX.click(); this.stopTour(); this.stepNode(1); this.hoveredId = this.activeId; this.updateRouteHighlight(); });
           if (btnTour) {
             btnTour.addEventListener('click', () => {
               SoundFX.click();
@@ -8757,7 +8884,9 @@
                 const lbl = $('label-eos-map-tour');
                 if (lbl) lbl.textContent = l === 'pt' ? 'PARAR TOUR' : l === 'es' ? 'PARAR TOUR' : 'STOP TOUR';
                 if (btnTour.firstChild) btnTour.firstChild.textContent = '⏸ ';
+                this.hoveredId = null;
                 this.tourTimer = setInterval(() => this.stepNode(1), 3600);
+                this.updateRouteHighlight();
               }
             });
           }
