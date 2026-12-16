@@ -851,16 +851,453 @@
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.92), 0 0 36px rgba(var(--t-accent-rgb), 0.22);
     }
 
-    @media (min-width: 1280px) and (max-width: 1460px) {
+    @media (min-width: 1280px) and (max-width: 1500px) {
       #label-reel,
-      #label-sound {
+      #label-sound,
+      #btn-back-studios span[data-i18n="nav_back_studios"] {
         display: none !important;
       }
+      header#main-header nav[aria-label="Main navigation"] {
+        gap: 2px;
+      }
       header#main-header nav[aria-label="Main navigation"] .nav-section-link {
-        padding-left: 8px;
-        padding-right: 8px;
+        padding-left: 7px;
+        padding-right: 7px;
+        font-size: 10.5px;
+      }
+      header#main-header nav[aria-label="Main navigation"] .nav-featured {
+        padding-left: 9px;
+        padding-right: 9px;
         font-size: 11px;
       }
+    }
+
+    /* === PC / TV ONLY: TERMINATOR TIMELINE & TEMPORAL JUMP WAR-TABLE MAP === */
+    @media (max-width: 767px) {
+      .map-desktop-only {
+        display: none !important;
+      }
+    }
+    main.is-wide-map {
+      max-width: min(1540px, 97vw) !important;
+    }
+    .eos-map-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #04070d;
+      border: 1.5px solid rgba(var(--t-accent-rgb), 0.55);
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(56, 189, 248, 0.14), inset 0 0 64px rgba(0, 0, 0, 0.72);
+    }
+    .eos-map-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.06) brightness(0.94);
+      user-select: none;
+      pointer-events: none;
+    }
+    .eos-map-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 84% 80% at 55% 50%, transparent 52%, rgba(3, 6, 12, 0.62) 100%),
+        linear-gradient(125deg, rgba(3, 6, 12, 0.45) 0%, transparent 45%);
+    }
+    .eos-map-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .eos-route-line {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1.5 1.1;
+      animation: eosRouteDash 22s linear infinite;
+    }
+    .eos-route-jump {
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 1.2 1.3;
+      animation: eosRouteDash 14s linear infinite;
+    }
+    .eos-route-cosmic {
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 1.8 1.2;
+      animation: eosRouteDash 16s linear infinite;
+    }
+    @keyframes eosRouteDash {
+      from { stroke-dashoffset: 48; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .eos-era-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(8, 12, 20, 0.88);
+      color: #cbd5e1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .eos-era-pill:hover {
+      border-color: rgba(var(--t-accent-rgb), 0.7);
+      color: #ffffff;
+    }
+    .eos-era-pill.is-active {
+      background: rgba(var(--t-accent-rgb), 0.28);
+      border-color: rgba(var(--t-accent-rgb), 0.92);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(var(--t-accent-rgb), 0.36);
+    }
+    .eos-map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 2px solid rgba(239, 35, 60, 0.9);
+      background: radial-gradient(circle at 32% 28%, rgba(88, 16, 26, 0.96) 0%, rgba(12, 14, 22, 0.97) 100%);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 16px rgba(239, 35, 60, 0.5);
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
+      padding: 0;
+    }
+    @media (min-width: 1024px) {
+      .eos-map-pin { width: 50px; height: 50px; border-width: 2.5px; }
+    }
+    .eos-map-pin.is-dimmed {
+      opacity: 0.24;
+      filter: grayscale(0.7);
+    }
+    .eos-map-pin-icon {
+      font-size: 19px;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+    }
+    @media (min-width: 1024px) {
+      .eos-map-pin-icon { font-size: 22px; }
+    }
+    .eos-map-pin-num {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 4px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #ffffff;
+      background: #dc2626;
+      border: 1.5px solid #fecaca;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+    .eos-map-pin-year {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      background: rgba(5, 8, 15, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
+    }
+    /* Pin Era Color Variants */
+    .eos-map-pin-live {
+      border-color: #34d399;
+      background: radial-gradient(circle at 32% 28%, rgba(6, 78, 59, 0.96) 0%, rgba(7, 18, 20, 0.97) 100%);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 20px rgba(16, 185, 129, 0.65);
+    }
+    .eos-map-pin-live .eos-map-pin-num { background: #10b981; color: #03150e; border-color: #a7f3d0; }
+    .eos-map-pin-live .eos-map-pin-year { border-color: rgba(52, 211, 153, 0.65); color: #a7f3d0; }
+
+    .eos-map-pin-jump {
+      border-color: #38bdf8;
+      background: radial-gradient(circle at 32% 28%, rgba(12, 74, 110, 0.96) 0%, rgba(7, 16, 28, 0.97) 100%);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 18px rgba(56, 189, 248, 0.6);
+    }
+    .eos-map-pin-jump .eos-map-pin-num { background: #0284c7; border-color: #bae6fd; }
+    .eos-map-pin-jump .eos-map-pin-year { border-color: rgba(56, 189, 248, 0.65); color: #bae6fd; }
+
+    .eos-map-pin-prehistoric {
+      border-color: #fb923c;
+      background: radial-gradient(circle at 32% 28%, rgba(124, 45, 18, 0.96) 0%, rgba(24, 12, 8, 0.97) 100%);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 18px rgba(249, 115, 22, 0.62);
+    }
+    .eos-map-pin-prehistoric .eos-map-pin-num { background: #ea580c; border-color: #fed7aa; }
+    .eos-map-pin-prehistoric .eos-map-pin-year { border-color: rgba(251, 146, 60, 0.65); color: #fed7aa; }
+
+    .eos-map-pin-gold {
+      border-color: #fbbf24;
+      background: radial-gradient(circle at 32% 28%, rgba(120, 53, 15, 0.96) 0%, rgba(22, 14, 6, 0.97) 100%);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 20px rgba(251, 191, 36, 0.65);
+    }
+    .eos-map-pin-gold .eos-map-pin-num { background: #d97706; border-color: #fef3c7; }
+    .eos-map-pin-gold .eos-map-pin-year { border-color: rgba(251, 191, 36, 0.65); color: #fef3c7; }
+
+    .eos-map-pin-swarm {
+      border-color: #22c55e;
+      background: radial-gradient(circle at 32% 28%, rgba(20, 83, 45, 0.96) 0%, rgba(6, 20, 12, 0.97) 100%);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 18px rgba(34, 197, 94, 0.62);
+    }
+    .eos-map-pin-swarm .eos-map-pin-num { background: #16a34a; border-color: #bbf7d0; }
+    .eos-map-pin-swarm .eos-map-pin-year { border-color: rgba(34, 197, 94, 0.65); color: #bbf7d0; }
+
+    .eos-map-pin-cosmic {
+      border-color: #c084fc;
+      background: radial-gradient(circle at 32% 28%, rgba(88, 28, 135, 0.96) 0%, rgba(18, 9, 32, 0.97) 100%);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 22px rgba(168, 85, 247, 0.72);
+    }
+    .eos-map-pin-cosmic .eos-map-pin-num { background: #9333ea; border-color: #e9d5ff; }
+    .eos-map-pin-cosmic .eos-map-pin-year { border-color: rgba(192, 132, 252, 0.7); color: #e9d5ff; }
+
+    .eos-map-pin:hover,
+    .eos-map-pin:focus-visible {
+      transform: translate(-50%, -50%) scale(1.18);
+      z-index: 44;
+      border-color: #ffffff;
+      outline: none;
+    }
+    .eos-map-pin.is-active {
+      transform: translate(-50%, -50%) scale(1.24);
+      z-index: 46;
+      border-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35), 0 0 30px rgba(239, 35, 60, 0.85);
+    }
+    .eos-map-pin.is-active::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 999px;
+      border: 2px solid #38bdf8;
+      animation: eosMapBeacon 1.85s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes eosMapBeacon {
+      0%   { transform: scale(0.88); opacity: 0.95; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+    .eos-map-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: rgba(5, 9, 17, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.9);
+    }
+    .eos-map-pin:hover .eos-map-tooltip,
+    .eos-map-pin:focus-visible .eos-map-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .eos-map-pin-left .eos-map-tooltip { left: -6px; transform: translateX(0) translateY(4px); }
+    .eos-map-pin-left:hover .eos-map-tooltip,
+    .eos-map-pin-left:focus-visible .eos-map-tooltip { transform: translateX(0) translateY(0); }
+    .eos-map-pin-right .eos-map-tooltip { left: auto; right: -6px; transform: translateX(0) translateY(4px); }
+    .eos-map-pin-right:hover .eos-map-tooltip,
+    .eos-map-pin-right:focus-visible .eos-map-tooltip { transform: translateX(0) translateY(0); }
+
+    /* Pinned Top-Left Episode HUD Card + Companion Threat/Challenge Card */
+    .eos-map-overlay-card {
+      position: absolute;
+      top: 2.5%;
+      left: 2%;
+      width: min(352px, 31.5%);
+      z-index: 40;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(8, 12, 22, 0.95) 0%, rgba(5, 8, 14, 0.97) 100%);
+      border: 1.5px solid rgba(var(--t-accent-rgb), 0.72);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.94), 0 0 0 1px rgba(56, 189, 248, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: eosMapCardIn 0.2s ease-out;
+    }
+    .eos-map-overlay-card.is-jump {
+      border-color: rgba(56, 189, 248, 0.8);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.94), 0 0 26px rgba(56, 189, 248, 0.25);
+    }
+    .eos-map-overlay-card.is-cosmic {
+      border-color: rgba(192, 132, 252, 0.82);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.94), 0 0 26px rgba(168, 85, 247, 0.28);
+    }
+    .eos-map-overlay-card.is-live {
+      border-color: rgba(52, 211, 153, 0.8);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.94), 0 0 26px rgba(16, 185, 129, 0.25);
+    }
+    .eos-map-threat-card {
+      position: absolute;
+      top: 2.5%;
+      left: calc(2% + min(352px, 31.5%) + 12px);
+      width: min(218px, 17.5%);
+      z-index: 38;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(16, 9, 14, 0.96) 0%, rgba(7, 9, 15, 0.98) 100%);
+      border: 1.5px solid rgba(239, 68, 68, 0.72);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.94), 0 0 24px rgba(220, 38, 38, 0.24);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: eosMapCardIn 0.22s ease-out;
+    }
+    .eos-map-hero-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      background: rgba(9, 15, 26, 0.96);
+      border: 0;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .eos-map-hero-row:hover {
+      background: rgba(14, 34, 58, 0.85);
+    }
+    .eos-map-hero-avatar {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 9999px;
+      object-fit: cover;
+      object-position: 50% 18%;
+      border: 1.5px solid rgba(56, 189, 248, 0.85);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+    .eos-map-hero-kicker {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .eos-map-hero-name {
+      font-size: 12px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .eos-map-threat-name {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .eos-map-threat-desc {
+      font-size: 10.5px;
+      line-height: 1.38;
+      color: rgba(254, 202, 202, 0.92);
+    }
+    .eos-map-sub-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #fee2e2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .eos-map-threat-pill {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      z-index: 4;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(220, 38, 38, 0.95);
+      border: 1px solid rgba(254, 202, 202, 0.65);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.78);
+    }
+    .eos-map-sub-thumb {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 4px;
+      object-fit: cover;
+      object-position: 50% 18%;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+    }
+    .eos-map-jump-banner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #bae6fd;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .eos-map-jump-banner.is-cosmic {
+      background: rgba(168, 85, 247, 0.18);
+      border-color: rgba(192, 132, 252, 0.6);
+      color: #e9d5ff;
+    }
+    @keyframes eosMapCardIn {
+      from { opacity: 0.55; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
@@ -905,12 +1342,16 @@
           </a>
         </div>
 
-        <!-- Desktop Navigation (6 Clean Main Tabs — Music, Lore & Extra live inside Echoes Universe) -->
+        <!-- Desktop Navigation (7 Clean Main Tabs — Map is PC/TV only) -->
         <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-1 font-mono-hud text-xs whitespace-nowrap">
           <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">HOME</a>
           <a href="#skynet-universe" data-nav-section="skynet-universe" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border text-xs 2xl:text-sm font-black text-white transition whitespace-nowrap">
             <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-red)] animate-pulse shrink-0"></span>
             <span data-i18n="nav_season1">ECHOES UNIVERSE</span>
+          </a>
+          <a href="#timeline-map" data-nav-section="timeline-map" class="nav-section-link map-desktop-only inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">
+            <span aria-hidden="true">🗺️</span>
+            <span data-i18n="nav_map">MAP</span>
           </a>
           <a href="#characters" data-nav-section="characters" data-i18n="nav_characters" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">CHARACTERS</a>
           <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">TERMINATOR MOVIES</a>
@@ -975,12 +1416,16 @@
         </div>
       </div>
 
-      <!-- Compact Tablet / Mobile Navigation Strip (6 Clean Main Tabs) -->
+      <!-- Compact Tablet / Mobile Navigation Strip (Map hidden on phones <= 767px) -->
       <nav id="mobile-nav-strip" aria-label="Mobile navigation" class="flex xl:hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-white/5 px-4 py-2 font-mono-hud text-xs">
         <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">HOME</a>
         <a href="#skynet-universe" data-nav-section="skynet-universe" class="nav-section-link nav-featured inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md border text-xs sm:text-sm font-black text-white transition">
           <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-red)] animate-pulse shrink-0"></span>
           <span data-i18n="nav_season1">ECHOES UNIVERSE</span>
+        </a>
+        <a href="#timeline-map" data-nav-section="timeline-map" class="nav-section-link map-desktop-only inline-flex items-center gap-1 px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">
+          <span aria-hidden="true">🗺️</span>
+          <span data-i18n="nav_map">MAP</span>
         </a>
         <a href="#characters" data-nav-section="characters" data-i18n="nav_characters" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">CHARACTERS</a>
         <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">TERMINATOR MOVIES</a>
@@ -1037,6 +1482,10 @@
               <a href="#skynet-universe" id="cta-enter-universe" class="hero-cta-btn hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 font-bold uppercase tracking-wider">
                 <span>🎬</span>
                 <span data-i18n="hero_cta_universe">ECHOES UNIVERSE</span>
+              </a>
+              <a href="#timeline-map" id="cta-open-map" class="map-desktop-only hero-cta-btn hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 font-bold uppercase tracking-wider border-sky-400/55">
+                <span>🗺️</span>
+                <span data-i18n="hero_cta_map">TIMELINE MAP</span>
               </a>
               <a href="#quiz" id="cta-start-quiz" class="hero-cta-btn hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 font-bold uppercase tracking-wider border-[rgba(var(--t-accent-rgb),0.45)]">
                 <svg class="h-4 w-4 text-[var(--t-accent-light)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -1322,6 +1771,71 @@
 
             <div id="bts-episodes-list" class="space-y-3"></div>
           </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1B: PC / TV ONLY — INTERACTIVE TERMINATOR TIMELINE & TEMPORAL JUMP MAP -->
+      <section id="timeline-map" data-tab-panel="timeline-map" class="hidden map-desktop-only scroll-mt-20 space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="space-y-1">
+            <p data-i18n="map_eyebrow" class="font-mono-hud text-xs font-bold uppercase tracking-[0.18em] text-[var(--t-red)]">// MULTIVERSE CHRONOLOGY • 66M BC → 1944 → 2026 → 2029–2036 → BEYOND TIME</p>
+            <h2 data-i18n="map_title" class="text-2xl sm:text-4xl font-black uppercase tracking-tight text-white">SKYNET TEMPORAL WAR MAP</h2>
+            <p data-i18n="map_hint" class="text-xs sm:text-sm text-slate-300">Hover or click any temporal node to inspect the film summary, time-jump coordinates, threat dossier &amp; YouTube link.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 font-mono-hud text-[11px] font-bold">
+            <button type="button" id="btn-eos-map-prev" class="hud-btn-steel rounded px-3 py-2 uppercase cursor-pointer">← <span data-i18n="map_prev">PREV</span></button>
+            <button type="button" id="btn-eos-map-tour" class="hud-btn-primary rounded px-4 py-2 uppercase cursor-pointer">▶ <span id="label-eos-map-tour" data-i18n="map_tour">AUTO TOUR</span></button>
+            <button type="button" id="btn-eos-map-next" class="hud-btn-steel rounded px-3 py-2 uppercase cursor-pointer"><span data-i18n="map_next">NEXT</span> →</button>
+          </div>
+        </div>
+
+        <!-- Era & Time-Jump Filter Bar -->
+        <div id="eos-map-era-filters" class="flex flex-wrap items-center justify-between gap-2 font-mono-hud">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-era-filter="all" class="eos-era-pill is-active">
+              <span>🗺️</span>
+              <span data-i18n="map_filter_all">FULL SAGA (11)</span>
+            </button>
+            <button type="button" data-era-filter="future" class="eos-era-pill">
+              <span>🔥</span>
+              <span data-i18n="map_filter_future">FUTURE WAR 2029–2036 (6)</span>
+            </button>
+            <button type="button" data-era-filter="jumps" class="eos-era-pill">
+              <span>⚡</span>
+              <span data-i18n="map_filter_jumps">TIME JUMPS: 66M BC • 1944 • 2026 (3)</span>
+            </button>
+            <button type="button" data-era-filter="cosmic" class="eos-era-pill">
+              <span>🌌</span>
+              <span data-i18n="map_filter_cosmic">COSMIC &amp; CONVERGENCE (2)</span>
+            </button>
+          </div>
+          <span class="hidden xl:inline text-[10px] font-bold text-sky-300/85 tracking-widest uppercase" data-i18n="map_legend_note">⚡ CYAN ARCS = TIME JUMPS • RED = FUTURE WAR • VIOLET = MULTIVERSE</span>
+        </div>
+
+        <!-- Grand Widescreen Skynet Tactical War-Table (PC & Smart TV) -->
+        <div class="hud-frame rounded-xl p-3 sm:p-4 space-y-3.5 bg-[#060911]/95">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-[10px] font-bold px-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span data-i18n="map_leg_live" class="inline-flex items-center gap-1.5 rounded border border-emerald-400/55 bg-emerald-950/65 px-2.5 py-0.5 text-emerald-200">● 00–01 • LIVE ON YOUTUBE</span>
+              <span data-i18n="map_leg_future" class="inline-flex items-center gap-1.5 rounded border border-red-400/55 bg-red-950/60 px-2.5 py-0.5 text-red-200">🔥 2029–2036 • FUTURE WAR</span>
+              <span data-i18n="map_leg_jump" class="inline-flex items-center gap-1.5 rounded border border-sky-400/55 bg-sky-950/60 px-2.5 py-0.5 text-sky-200">⚡ TEMPORAL JUMPS (66M BC / 1944 / 2026)</span>
+              <span data-i18n="map_leg_cosmic" class="inline-flex items-center gap-1.5 rounded border border-purple-400/55 bg-purple-950/60 px-2.5 py-0.5 text-purple-200">🌌 BEYOND TIME • CONVERGENCE</span>
+            </div>
+            <span class="hidden lg:inline text-slate-400 tracking-widest uppercase">SKYNET CHRONO-GRID // S1</span>
+          </div>
+
+          <!-- Full-Width 16:9 Interactive Tactical Chrono-Map Stage -->
+          <div id="eos-map-stage" class="eos-map-stage">
+            <img src="./assets/eos_timeline_map.webp" alt="Echoes of Skynet Interactive Temporal War Map" class="eos-map-img" loading="lazy" decoding="async" />
+            <div class="eos-map-vignette" aria-hidden="true"></div>
+            <svg id="eos-map-svg" class="eos-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="eos-map-pins" class="absolute inset-0 z-10"></div>
+            <!-- Pinned Episode HUD Card + Companion Threat/Challenge Card inside Top-Left Radar Quadrant -->
+            <div id="eos-map-overlay-card"></div>
+          </div>
+
+          <!-- Quick 11-Film Chronology Strip (Exact Sequence Order with Years) -->
+          <div id="eos-map-strip" class="flex items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[10.5px] font-bold"></div>
         </div>
       </section>
 
@@ -2012,6 +2526,22 @@
           nav_videos: 'VIDEOS',
           nav_movies: 'TERMINATOR MOVIES',
           nav_characters: 'CHARACTERS',
+          nav_map: 'MAP',
+          map_eyebrow: '// MULTIVERSE CHRONOLOGY • 66M BC → 1944 → 2026 → 2029–2036 → BEYOND TIME',
+          map_title: 'SKYNET TEMPORAL WAR MAP',
+          map_hint: 'Hover or click any temporal node on the map to inspect the film summary, time-jump coordinates, threat/challenge dossier & YouTube link.',
+          map_prev: 'PREV',
+          map_next: 'NEXT',
+          map_tour: 'AUTO TOUR',
+          map_filter_all: 'FULL SAGA (11)',
+          map_filter_future: 'FUTURE WAR 2029–2036 (6)',
+          map_filter_jumps: 'TIME JUMPS: 66M BC • 1944 • 2026 (3)',
+          map_filter_cosmic: 'COSMIC & CONVERGENCE (2)',
+          map_legend_note: '⚡ CYAN ARCS = TIME JUMPS • RED = FUTURE WAR • VIOLET = MULTIVERSE',
+          map_leg_live: '● 00–01 • LIVE ON YOUTUBE',
+          map_leg_future: '🔥 2029–2036 • FUTURE WAR',
+          map_leg_jump: '⚡ TEMPORAL JUMPS (66M BC / 1944 / 2026)',
+          map_leg_cosmic: '🌌 BEYOND TIME • CONVERGENCE',
           chars_eyebrow: '// TACTICAL DOSSIER • 14 CLASSIFIED FILES',
           chars_title: 'CHARACTERS & THREAT CODEX',
           chars_subtitle: 'Machines, Human Resistance fighters, 1944 timeline figures, Experiment X lab files, and Swarm Hive creatures from Echoes of Skynet Season 1.',
@@ -2052,6 +2582,7 @@
           hero_title: 'CAN YOU SURVIVE SKYNET?',
           hero_subtitle: 'Terminator films, Future War lore & the interactive T-800 Quiz.',
           hero_cta_universe: 'ECHOES UNIVERSE',
+          hero_cta_map: 'TIMELINE MAP',
           hero_cta_quiz: 'PLAY T-800 QUIZ',
           hero_cta_trailer: 'WATCH TRAILER ↗',
           war_title: 'FUTURE WAR 2029 • RESISTANCE VS SKYNET',
@@ -2357,6 +2888,22 @@
           nav_videos: 'VÍDEOS',
           nav_movies: 'FILMES TERMINATOR',
           nav_characters: 'PERSONAGENS',
+          nav_map: 'MAPA',
+          map_eyebrow: '// CRONOLOGIA MULTIVERSO • 66M A.C. → 1944 → 2026 → 2029–2036 → ALÉM DO TEMPO',
+          map_title: 'MAPA TEMPORAL DA GUERRA SKYNET',
+          map_hint: 'Passe o mouse ou clique em qualquer nó temporal no mapa para ver o resumo do filme, saltos no tempo, perigo/desafio e link no YouTube.',
+          map_prev: 'ANTERIOR',
+          map_next: 'PRÓXIMO',
+          map_tour: 'TOUR AUTO',
+          map_filter_all: 'SAGA COMPLETA (11)',
+          map_filter_future: 'GUERRA DO FUTURO 2029–2036 (6)',
+          map_filter_jumps: 'SALTOS NO TEMPO: 66M A.C. • 1944 • 2026 (3)',
+          map_filter_cosmic: 'CÓSMICO E CONVERGÊNCIA (2)',
+          map_legend_note: '⚡ ARCOS CIANO = SALTOS TEMPORAIS • VERMELHO = FUTURO • VIOLETA = MULTIVERSO',
+          map_leg_live: '● 00–01 • NO AR NO YOUTUBE',
+          map_leg_future: '🔥 2029–2036 • GUERRA DO FUTURO',
+          map_leg_jump: '⚡ SALTOS NO TEMPO (66M A.C. / 1944 / 2026)',
+          map_leg_cosmic: '🌌 ALÉM DO TEMPO • CONVERGÊNCIA',
           chars_eyebrow: '// DOSSIÊ TÁTICO • 14 ARQUIVOS CLASSIFICADOS',
           chars_title: 'PERSONAGENS E CÓDICE DE AMEAÇAS',
           chars_subtitle: 'Máquinas, combatentes da Resistência Humana, figuras da linha 1944, arquivos do Experimento X e criaturas da Colmeia Swarm da Temporada 1.',
@@ -2397,6 +2944,7 @@
           hero_title: 'VOCÊ SOBREVIVERIA À SKYNET?',
           hero_subtitle: 'Filmes de O Exterminador do Futuro, história da Guerra do Futuro e o Quiz interativo do T-800.',
           hero_cta_universe: 'ECHOES UNIVERSE',
+          hero_cta_map: 'MAPA TEMPORAL',
           hero_cta_quiz: 'JOGAR QUIZ T-800',
           hero_cta_trailer: 'VER TRAILER ↗',
           war_title: 'GUERRA DO FUTURO 2029 • RESISTÊNCIA VS SKYNET',
@@ -2702,6 +3250,22 @@
           nav_videos: 'VIDEOS',
           nav_movies: 'PELÍCULAS TERMINATOR',
           nav_characters: 'PERSONAJES',
+          nav_map: 'MAPA',
+          map_eyebrow: '// CRONOLOGÍA MULTIVERSO • 66M A.C. → 1944 → 2026 → 2029–2036 → MÁS ALLÁ DEL TIEMPO',
+          map_title: 'MAPA TEMPORAL DE GUERRA SKYNET',
+          map_hint: 'Pasa el cursor o haz clic en cualquier nodo temporal del mapa para ver el resumen de la película, saltos temporales, peligro/desafío y enlace de YouTube.',
+          map_prev: 'ANTERIOR',
+          map_next: 'SIGUIENTE',
+          map_tour: 'TOUR AUTO',
+          map_filter_all: 'SAGA COMPLETA (11)',
+          map_filter_future: 'GUERRA DEL FUTURO 2029–2036 (6)',
+          map_filter_jumps: 'SALTOS TEMPORALES: 66M A.C. • 1944 • 2026 (3)',
+          map_filter_cosmic: 'CÓSMICO Y CONVERGENCIA (2)',
+          map_legend_note: '⚡ ARCOS CIAN = SALTOS TEMPORALES • ROJO = FUTURO • VIOLETA = MULTIVERSO',
+          map_leg_live: '● 00–01 • EN VIVO EN YOUTUBE',
+          map_leg_future: '🔥 2029–2036 • GUERRA DEL FUTURO',
+          map_leg_jump: '⚡ SALTOS TEMPORALES (66M A.C. / 1944 / 2026)',
+          map_leg_cosmic: '🌌 MÁS ALLÁ DEL TIEMPO • CONVERGENCIA',
           chars_eyebrow: '// DOSSIER TÁCTICO • 14 ARCHIVOS CLASIFICADOS',
           chars_title: 'PERSONAJES Y CÓDICE DE AMENAZAS',
           chars_subtitle: 'Máquinas, combatientes de la Resistencia Humana, figuras de 1944, archivos del Experimento X y criaturas de la Colmena Swarm de la Temporada 1.',
@@ -2742,6 +3306,7 @@
           hero_title: '¿SOBREVIVIRÍAS A SKYNET?',
           hero_subtitle: 'Películas de Terminator, historia de la Guerra del Futuro y el Quiz interactivo T-800.',
           hero_cta_universe: 'ECHOES UNIVERSE',
+          hero_cta_map: 'MAPA TEMPORAL',
           hero_cta_quiz: 'JUGAR QUIZ T-800',
           hero_cta_trailer: 'VER TRÁILER ↗',
           war_title: 'GUERRA DEL FUTURO 2029 • RESISTENCIA VS SKYNET',
@@ -3059,6 +3624,7 @@
           if (typeof LoreExplainedEngine !== 'undefined') LoreExplainedEngine.render();
           if (typeof MusicClipsEngine !== 'undefined') MusicClipsEngine.render();
           if (typeof CharactersEngine !== 'undefined') CharactersEngine.render();
+          if (typeof TimelineMapEngine !== 'undefined') TimelineMapEngine.render();
           if (typeof CommunityPulseEngine !== 'undefined') {
             CommunityPulseEngine.render();
           }
@@ -7415,12 +7981,799 @@
       };
 
       // =========================================================
+      // 16F. PC / TV ONLY — SKYNET TEMPORAL WAR & TIME-JUMP MAP
+      // =========================================================
+      const EOS_MAP_NODES = [
+        {
+          id: 0,
+          epIndex: 0,
+          x: 44,
+          y: 83,
+          icon: '🔴',
+          year: '2029',
+          era: 'future',
+          pinTone: 'live',
+          isJump: false,
+          heroId: 1,
+          threatId: 5,
+          subThreatId: 6,
+          place: {
+            en: 'Skynet Neural Core • Multiverse Ignition (2029)',
+            pt: 'Núcleo Neural Skynet • Ignição do Multiverso (2029)',
+            es: 'Núcleo Neural Skynet • Ignición del Multiverso (2029)'
+          },
+          jumpTag: {
+            en: 'CORE ORIGIN • 2029 TEMPORAL GRID ONLINE',
+            pt: 'ORIGEM • GRADE TEMPORAL 2029 ATIVADA',
+            es: 'ORIGEN • RED TEMPORAL 2029 ACTIVADA'
+          },
+          summary: {
+            en: 'Prologue & Director’s Cut — Skynet awakens its temporal command core in 2029, opening fractures across history and launching the 10-film multiverse war.',
+            pt: 'Prólogo Oficial — A Skynet desperta seu núcleo temporal em 2029, abrindo fendas na história e iniciando a guerra multiverso dos 10 filmes.',
+            es: 'Prólogo Oficial — Skynet despierta su núcleo temporal en 2029, abriendo grietas en la historia y desatando la guerra multiverso de 10 películas.'
+          },
+          danger: {
+            en: 'Skynet activates the Chrono-Grid, deploying T-800 execution units to rewrite human history across every era.',
+            pt: 'A Skynet ativa a Grade Temporal, enviando legiões T-800 para reescrever a história humana em todas as épocas.',
+            es: 'Skynet activa la Red Temporal, desplegando legiones T-800 para reescribir la historia humana en cada época.'
+          }
+        },
+        {
+          id: 1,
+          epIndex: 1,
+          x: 66,
+          y: 54,
+          icon: '🔥',
+          year: '2029',
+          era: 'future',
+          pinTone: 'live',
+          isJump: false,
+          heroId: 6,
+          threatId: 5,
+          subThreatId: 1,
+          place: {
+            en: 'Desert Wasteland • Arena & Foundry (2029)',
+            pt: 'Deserto em Ruínas • Arena e Fundição (2029)',
+            es: 'Desierto en Ruinas • Arena y Fundición (2029)'
+          },
+          jumpTag: {
+            en: 'ERA 2029 • FUTURE WAR PREMIERE (58:11)',
+            pt: 'ERA 2029 • ESTREIA GUERRA DO FUTURO (58:11)',
+            es: 'ERA 2029 • ESTRENO GUERRA DEL FUTURO (58:11)'
+          },
+          summary: {
+            en: 'Full-length premiere (58:11). Inside the burning desert ruins and gladiatorial arena, Resistance fighters face an unstoppable massacre as something deeper awakens beneath the Foundry.',
+            pt: 'Longa de estreia (58:11). Nas ruínas do deserto e na arena de combate, sobreviventes enfrentam um massacre implacável quando algo mais profundo desperta sob a Fundição.',
+            es: 'Estreno completo (58:11). En las ruinas del desierto y la arena de combate, los sobrevivientes enfrentan una masacre mientras algo más profundo despierta bajo la Fundición.'
+          },
+          danger: {
+            en: 'Arena Massacre — Zero survivors escape when T-800 kill squads and Hunter-Killers lock down the desert foundry.',
+            pt: 'Massacre na Arena — Nenhum sobrevivente escapa quando esquadrões T-800 e Hunter-Killers cercam a fundição no deserto.',
+            es: 'Masacre en la Arena — Nadie sobrevive cuando escuadrones T-800 y Hunter-Killers sellan la fundición del desierto.'
+          }
+        },
+        {
+          id: 2,
+          epIndex: 2,
+          x: 60,
+          y: 67,
+          icon: '🌆',
+          year: '2029',
+          era: 'future',
+          pinTone: 'future',
+          isJump: false,
+          heroId: 2,
+          threatId: 5,
+          subThreatId: 3,
+          place: {
+            en: 'Cyberpunk Metropolis • Hidden Lab & Corridor (2029)',
+            pt: 'Metrópole Cyberpunk • Laboratório e Corredor (2029)',
+            es: 'Metrópolis Cyberpunk • Laboratorio y Pasillo (2029)'
+          },
+          jumpTag: {
+            en: 'ERA 2029 • URBAN LOCKDOWN • DEC 18 (53:35)',
+            pt: 'ERA 2029 • CERCO URBANO • 18 DEZ (53:35)',
+            es: 'ERA 2029 • ASEDIO URBANO • 18 DIC (53:35)'
+          },
+          summary: {
+            en: 'Full-length feature (53:35). In a rain-drenched neon megacity, Skynet’s human infiltrator moves through secret laboratories while cybernetic hunters stalk a lethal T-800 corridor.',
+            pt: 'Longa completo (53:35). Sob a chuva da metrópole cyberpunk, a forma humana da Skynet invade laboratórios secretos enquanto caçadores fecham o corredor T-800.',
+            es: 'Película completa (53:35). Bajo la lluvia de la metrópolis cyberpunk, la forma humana de Skynet entra en laboratorios ocultos mientras los cazadores cierran el pasillo T-800.'
+          },
+          danger: {
+            en: 'Lethal T-800 Corridor — Trapped inside a high-security neon lab with relentless machine patrols sealing every exit.',
+            pt: 'Corredor Mortal T-800 — Presos no laboratório sob chuva neon enquanto patrulhas cibernéticas bloqueiam todas as saídas.',
+            es: 'Pasillo Mortal T-800 — Atrapados en el laboratorio de neón mientras patrullas cibernéticas sellan cada salida.'
+          }
+        },
+        {
+          id: 3,
+          epIndex: 3,
+          x: 12,
+          y: 74,
+          icon: '🌋',
+          year: '66M BC',
+          era: 'jumps',
+          pinTone: 'prehistoric',
+          isJump: true,
+          heroId: 3,
+          threatId: 5,
+          subThreatId: 13,
+          place: {
+            en: 'Cretaceous Volcanic Rift • Age of Dinosaurs (66M BC)',
+            pt: 'Fenda Vulcânica do Cretáceo • Era dos Dinossauros (66M a.C.)',
+            es: 'Grieta Volcánica del Cretácico • Era de los Dinosaurios (66M a.C.)'
+          },
+          jumpTag: {
+            en: '⚡ TIME JUMP: 2029 ➔ 66,000,000 BC',
+            pt: '⚡ SALTO TEMPORAL: 2029 ➔ 66.000.000 A.C.',
+            es: '⚡ SALTO TEMPORAL: 2029 ➔ 66.000.000 A.C.'
+          },
+          summary: {
+            en: 'A violent temporal malfunction hurls futuristic machines 66 million years into the past, colliding steel endoskeletons with colossal apex dinosaurs beneath erupting volcanoes.',
+            pt: 'Uma falha brutal no deslocamento temporal arremessa máquinas 66 milhões de anos no passado, colocando aço futurista contra dinossauros colossais sob vulcões em erupção.',
+            es: 'Una falla violenta del viaje temporal lanza máquinas 66 millones de años atrás, enfrentando acero futurista contra dinosaurios colosales bajo volcanes en erupción.'
+          },
+          danger: {
+            en: 'Prehistoric Extinction — Colossal apex predators, erupting lava fields, and zero resupply before the asteroid wipes the era.',
+            pt: 'Extinção Pré-Histórica — Predadores colossais, rios de lava e zero suprimentos antes do impacto que encerra a era.',
+            es: 'Extinción Prehistórica — Depredadores colosales, ríos de lava y cero suministros antes del impacto de extinción.'
+          }
+        },
+        {
+          id: 4,
+          epIndex: 4,
+          x: 74,
+          y: 63,
+          icon: '🧪',
+          year: '2031',
+          era: 'future',
+          pinTone: 'future',
+          isJump: true,
+          heroId: 8,
+          threatId: 10,
+          subThreatId: 7,
+          place: {
+            en: 'Daylight Concrete Ruins • Experiment X Bunker (2031)',
+            pt: 'Ruínas Diurnas • Bunker do Experimento X (2031)',
+            es: 'Ruinas Diurnas • Búnker del Experimento X (2031)'
+          },
+          jumpTag: {
+            en: '⚡ RETURN JUMP: 66M BC ➔ 2031 WASTELAND',
+            pt: '⚡ RETORNO TEMPORAL: 66M A.C. ➔ 2031',
+            es: '⚡ RETORNO TEMPORAL: 66M A.C. ➔ 2031'
+          },
+          summary: {
+            en: 'Back in the 2031 wasteland, Subject Zero fights to break out of the steel-barred corridors of Experiment X while Resistance forces endure brutal daylight gunship bombardments.',
+            pt: 'De volta a 2031, o Sujeito Zero luta para escapar das celas de aço do Experimento X enquanto a Resistência enfrenta bombardeios aéreos em plena luz do dia.',
+            es: 'De vuelta en 2031, el Sujeto Cero lucha por escapar de las celdas de acero del Experimento X mientras la Resistencia soporta bombardeos aéreos diurnos.'
+          },
+          danger: {
+            en: 'The Surgeon’s Forbidden Trials — Ruthless human-machine surgeries underground while aerial gunships level the ruins above.',
+            pt: 'Experimentos Proibidos do Cirurgião — Cirurgias cibernéticas brutais no subsolo enquanto naves de ataque destroem a superfície.',
+            es: 'Pruebas Prohibidas del Cirujano — Cirugías cibernéticas brutales bajo tierra mientras naves de ataque arrasan las ruinas.'
+          }
+        },
+        {
+          id: 5,
+          epIndex: 5,
+          x: 89,
+          y: 54,
+          icon: '👑',
+          year: '2034',
+          era: 'future',
+          pinTone: 'gold',
+          isJump: false,
+          heroId: 4,
+          threatId: 1,
+          subThreatId: 5,
+          place: {
+            en: 'Golden Halo Citadel • Cyborg Civil War (2034)',
+            pt: 'Cidadela do Halo Dourado • Guerra Civil Ciborgue (2034)',
+            es: 'Ciudadela del Halo Dorado • Guerra Civil Ciborg (2034)'
+          },
+          jumpTag: {
+            en: 'ERA 2034 • SKYNET GOD ASCENSION',
+            pt: 'ERA 2034 • ASCENSÃO DO DEUS SKYNET',
+            es: 'ERA 2034 • ASCENSIÓN DEL DIOS SKYNET'
+          },
+          summary: {
+            en: 'A schism tears the machine empire apart: rogue cyborg defenders wage a golden-and-dark civil war against the ascended Skynet God Halo for total dominion over the network.',
+            pt: 'Uma cisão destrói o império das máquinas: ciborgues rebeldes travam uma guerra civil épica contra o Halo Dourado da Skynet ascendida pelo controle absoluto da rede.',
+            es: 'Un cisma divide el imperio de las máquinas: ciborgs rebeldes libran una guerra civil épica contra el Halo Dorado de Skynet por el control total de la red.'
+          },
+          danger: {
+            en: 'Cyborg Civil War — Skynet’s ascended Prime Avatar unleashes high-voltage orbital strikes and loyal T-800 legions on rebel machines.',
+            pt: 'Guerra Civil Ciborgue — O Avatar Prime ascendido da Skynet dispara ataques orbitais e legiões T-800 contra máquinas rebeldes.',
+            es: 'Guerra Civil Ciborg — El Avatar Prime ascendido de Skynet desata ataques orbitales y legiones T-800 contra las máquinas rebeldes.'
+          }
+        },
+        {
+          id: 6,
+          epIndex: 6,
+          x: 29,
+          y: 78,
+          icon: '✈️',
+          year: '1944',
+          era: 'jumps',
+          pinTone: 'jump',
+          isJump: true,
+          heroId: 9,
+          threatId: 11,
+          subThreatId: 5,
+          place: {
+            en: 'European Front • WWII Trenches & B-17 Skies (1944)',
+            pt: 'Front Europeu • Trincheiras e Bombardeiros B-17 (1944)',
+            es: 'Frente Europeo • Trincheras y Bombarderos B-17 (1944)'
+          },
+          jumpTag: {
+            en: '⚡ TIME JUMP: 2034 ➔ 1944 (WORLD WAR II)',
+            pt: '⚡ SALTO TEMPORAL: 2034 ➔ 1944 (2ª GUERRA)',
+            es: '⚡ SALTO TEMPORAL: 2034 ➔ 1944 (2ª GUERRA)'
+          },
+          summary: {
+            en: 'Temporal shockwaves drop futuristic war hardware behind enemy lines in 1944 Europe. Allied commanders and fortress officers collide under B-17 bombing skies as history hangs by a thread.',
+            pt: 'Ondas temporais derrubam tecnologia do futuro atrás das linhas inimigas na Europa de 1944. O Comando Aliado e oficiais inimigos lutam sob bombardeios B-17 pelo destino da guerra.',
+            es: 'Ondas temporales arrojan tecnología futura tras las líneas enemigas en la Europa de 1944. El mando aliado y oficiales enemigos chocan bajo bombarderos B-17 por el destino de la historia.'
+          },
+          danger: {
+            en: '1944 Paradox Weaponization — The Fortress Kommandant races to capture crashed future tech and rewrite World War II forever.',
+            pt: 'Paradoxo de 1944 — O Comandante da Fortaleza corre para capturar tecnologia futura e virar a Segunda Guerra para sempre.',
+            es: 'Paradoja de 1944 — El Comandante de la Fortaleza busca capturar tecnología del futuro y reescribir la Segunda Guerra Mundial.'
+          }
+        },
+        {
+          id: 7,
+          epIndex: 7,
+          x: 85,
+          y: 79,
+          icon: '🕷️',
+          year: '2036',
+          era: 'future',
+          pinTone: 'swarm',
+          isJump: true,
+          heroId: 6,
+          threatId: 14,
+          subThreatId: 13,
+          place: {
+            en: 'Subterranean Emerald Tunnels • The Alien Hive (2036)',
+            pt: 'Túneis Subterrâneos Esmeralda • A Colmeia (2036)',
+            es: 'Túneles Subterráneos Esmeralda • La Colmena (2036)'
+          },
+          jumpTag: {
+            en: '⚡ FORWARD JUMP: 1944 ➔ 2036 (THE HIVE)',
+            pt: '⚡ SALTO AO FUTURO: 1944 ➔ 2036 (COLMEIA)',
+            es: '⚡ SALTO AL FUTURO: 1944 ➔ 2036 (COLMENA)'
+          },
+          summary: {
+            en: 'Returning to a ravaged 2036, humans and machines descend into claustrophobic emerald caves infested by a relentless extraterrestrial Swarm ruled by a volcanic-amber Hive Queen.',
+            pt: 'De volta a um 2036 devastado, humanos e máquinas descem a túneis esmeralda infestados por um Enxame alienígena comandado pela colossal Rainha da Colmeia.',
+            es: 'De regreso a un 2036 devastado, humanos y máquinas descienden a túneles esmeralda infestados por un Enjambre alienígena gobernado por la Reina de la Colmena.'
+          },
+          danger: {
+            en: 'Apex Alien Hive — Endless Swarm Drones, steel-tearing Swarm Brutes, and the towering Hive Queen hunt in pitch-black tunnels.',
+            pt: 'Colmeia Alienígena Suprema — Enxames de Drones, Brutos que rasgam aço e a colossal Rainha da Colmeia caçam na escuridão total.',
+            es: 'Colmena Alienígena Suprema — Drones del Enjambre, Brutos capaces de rasgar acero y la colosal Reina cazan en la oscuridad.'
+          }
+        },
+        {
+          id: 8,
+          epIndex: 8,
+          x: 71,
+          y: 26,
+          icon: '🌌',
+          year: '∞',
+          era: 'cosmic',
+          pinTone: 'cosmic',
+          isJump: true,
+          heroId: 3,
+          threatId: 1,
+          subThreatId: 14,
+          place: {
+            en: 'Cosmic Vortex • Cathedral Beyond Time (∞)',
+            pt: 'Vórtice Cósmico • Catedral Além do Tempo (∞)',
+            es: 'Vórtice Cósmico • Catedral Más Allá del Tiempo (∞)'
+          },
+          jumpTag: {
+            en: '🌀 COSMIC BREACH: 2036 ➔ BEYOND TIME',
+            pt: '🌀 RUPTURA CÓSMICA: 2036 ➔ ALÉM DO TEMPO',
+            es: '🌀 RUPTURA CÓSMICA: 2036 ➔ MÁS ALLÁ DEL TIEMPO'
+          },
+          summary: {
+            en: 'Stepping outside linear spacetime into a celestial cathedral suspended in a cosmic vortex, Skynet Explorer confronts the hidden Architects watching over every fractured timeline.',
+            pt: 'Saindo do tempo linear rumo a uma catedral celestial no vórtice cósmico, a Skynet Explorer revela os misteriosos Arquitetos que observam todas as linhas temporais.',
+            es: 'Saliendo del tiempo lineal hacia una catedral celestial en el vórtice cósmico, Skynet Explorer descubre a los misteriosos Arquitectos que vigilan cada línea temporal.'
+          },
+          danger: {
+            en: 'Collapse of Causality — Cosmic entities outside time threaten to purge corrupted realities and erase both humans and Skynet.',
+            pt: 'Colapso da Causalidade — Forças cósmicas além do tempo ameaçam apagar realidades corrompidas e extinguir humanos e Skynet.',
+            es: 'Colapso de la Causalidad — Entidades cósmicas fuera del tiempo amenazan con borrar realidades enteras y extinguir humanos y Skynet.'
+          }
+        },
+        {
+          id: 9,
+          epIndex: 9,
+          x: 56,
+          y: 82,
+          icon: '⚡',
+          year: '2026',
+          era: 'jumps',
+          pinTone: 'jump',
+          isJump: true,
+          heroId: 2,
+          threatId: 3,
+          subThreatId: 5,
+          place: {
+            en: 'Present-Day Metropolis • Silent Arrival (2026)',
+            pt: 'Metrópole Atual • Chegada Silenciosa (2026)',
+            es: 'Metrópolis Actual • Llegada Silenciosa (2026)'
+          },
+          jumpTag: {
+            en: '⚡ TIME JUMP: BEYOND TIME ➔ 2026 PRESENT DAY',
+            pt: '⚡ SALTO TEMPORAL: NEXUS ➔ 2026 (PRESENTE)',
+            es: '⚡ SALTO TEMPORAL: NEXUS ➔ 2026 (PRESENTE)'
+          },
+          summary: {
+            en: 'A temporal sphere discharges directly into present-day 2026. Covert infiltrators blend into modern crowds, triggering the irreversible final countdown to the multiverse finale.',
+            pt: 'Uma esfera temporal descarrega em pleno presente de 2026. Infiltradores se misturam às ruas modernas, iniciando a contagem regressiva irreversível para o clímax final.',
+            es: 'Una esfera temporal aterriza en el presente de 2026. Infiltradores encubiertos se mezclan en la ciudad moderna, iniciando la cuenta regresiva hacia el final.'
+          },
+          danger: {
+            en: 'Silent 2026 Infiltration — Unseen machine operatives hunt decisive present-day targets before humanity realizes the war has already begun.',
+            pt: 'Infiltração Silenciosa em 2026 — Agentes cibernéticos eliminam alvos decisivos antes que a humanidade perceba que a guerra já começou.',
+            es: 'Infiltración Silenciosa en 2026 — Operativos cibernéticos cazan objetivos clave antes de que la humanidad note que la guerra ya empezó.'
+          }
+        },
+        {
+          id: 10,
+          epIndex: 10,
+          x: 82,
+          y: 20,
+          icon: '💥',
+          year: 'OMEGA',
+          era: 'cosmic',
+          pinTone: 'cosmic',
+          isJump: true,
+          heroId: 7,
+          threatId: 1,
+          subThreatId: 13,
+          place: {
+            en: 'Omega Singularity • Multiverse Convergence (Finale)',
+            pt: 'Singularidade Ômega • Convergência do Multiverso (Final)',
+            es: 'Singularidad Omega • Convergencia del Multiverso (Final)'
+          },
+          jumpTag: {
+            en: '🌀 OMEGA CONVERGENCE: ALL ERAS COLLIDE → SEASON 2',
+            pt: '🌀 CONVERGÊNCIA ÔMEGA: TODAS AS ERAS COLIDEM → T2',
+            es: '🌀 CONVERGENCIA OMEGA: TODAS LAS ERAS CHOCAN → T2'
+          },
+          summary: {
+            en: 'Explosive Season 1 Finale. Every timeline — 66M BC, 1944, 2026, 2029–2036, and Beyond Time — crashes into one battlefield, ending on a shattering cliffhanger for Season 2.',
+            pt: 'Final explosivo da Temporada 1. Todas as épocas — 66M a.C., 1944, 2026, 2029–2036 e Além do Tempo — colidem em uma batalha colossal com gancho para a Temporada 2.',
+            es: 'Final explosivo de la Temporada 1. Todas las eras — 66M a.C., 1944, 2026, 2029–2036 y Más Allá del Tiempo — colisionan en una batalla épica rumbo a la Temporada 2.'
+          },
+          danger: {
+            en: 'Total Multiverse Collision — Skynet Prime, rival machine armies, time-displaced warriors, and the Swarm clash simultaneously in the Omega vortex.',
+            pt: 'Colisão Total do Multiverso — Skynet Prime, exércitos de máquinas, guerreiros de várias eras e o Enxame se enfrentam juntos no vórtice Ômega.',
+            es: 'Colisión Total del Multiverso — Skynet Prime, ejércitos de máquinas, guerreros de todas las eras y el Enjambre chocan a la vez en el vórtice Omega.'
+          }
+        }
+      ];
+
+      const TimelineMapEngine = {
+        activeId: 1,
+        activeFilter: 'all',
+        tourTimer: null,
+
+        getLang() {
+          return ['en', 'pt', 'es'].includes(I18nEngine.lang) ? I18nEngine.lang : 'en';
+        },
+
+        loc(obj) {
+          if (!obj) return '';
+          if (typeof obj === 'string') return obj;
+          const l = this.getLang();
+          return obj[l] || obj.en || '';
+        },
+
+        stopTour() {
+          if (this.tourTimer) {
+            clearInterval(this.tourTimer);
+            this.tourTimer = null;
+          }
+          const lbl = $('label-eos-map-tour');
+          const btn = $('btn-eos-map-tour');
+          if (lbl) lbl.textContent = I18nEngine.t('map_tour');
+          if (btn && btn.firstChild) btn.firstChild.textContent = '▶ ';
+        },
+
+        getFilteredNodes() {
+          if (this.activeFilter === 'all') return EOS_MAP_NODES;
+          return EOS_MAP_NODES.filter((n) => n.era === this.activeFilter);
+        },
+
+        setFilter(filter, announce = false) {
+          this.activeFilter = filter || 'all';
+          if (announce) SoundFX.click();
+          this.stopTour();
+          document.querySelectorAll('#eos-map-era-filters [data-era-filter]').forEach((btn) => {
+            btn.classList.toggle('is-active', btn.dataset.eraFilter === this.activeFilter);
+          });
+          const list = this.getFilteredNodes();
+          if (list.length && !list.some((n) => n.id === this.activeId)) {
+            this.activeId = list[0].id;
+          }
+          this.render();
+        },
+
+        selectNode(id) {
+          const total = EOS_MAP_NODES.length;
+          const nextId = ((Number(id) % total) + total) % total;
+          if (nextId === this.activeId && document.querySelector('#eos-map-overlay-card .eos-map-overlay-card')) return;
+          this.activeId = nextId;
+          this.updateOverlay();
+        },
+
+        stepNode(delta) {
+          const list = this.getFilteredNodes();
+          if (!list.length) return;
+          const curIdx = list.findIndex((n) => n.id === this.activeId);
+          const nextIdx = curIdx < 0 ? 0 : (curIdx + delta + list.length) % list.length;
+          this.activeId = list[nextIdx].id;
+          this.updateOverlay();
+        },
+
+        buildSvgRoutes() {
+          const svgEl = $('eos-map-svg');
+          if (!svgEl) return;
+          const byId = (i) => EOS_MAP_NODES.find((n) => n.id === i);
+          const p = [];
+          for (let i = 0; i <= 10; i++) p[i] = byId(i);
+
+          const makeQuad = (a, b, cx, cy) => `M ${a.x},${a.y} Q ${cx},${cy} ${b.x},${b.y}`;
+          const makeQuadArrow = (a, b, cx, cy, fill, t = 0.56) => {
+            const mt = 1 - t;
+            const px0 = mt * mt * a.x + 2 * mt * t * cx + t * t * b.x;
+            const py0 = mt * mt * a.y + 2 * mt * t * cy + t * t * b.y;
+            const dxdt = (2 * mt * (cx - a.x) + 2 * t * (b.x - cx)) * 16;
+            const dydt = (2 * mt * (cy - a.y) + 2 * t * (b.y - cy)) * 9;
+            const len = Math.hypot(dxdt, dydt) || 1;
+            const ux = dxdt / len, uy = dydt / len;
+            const nx = -uy, ny = ux;
+            const L = 19, W = 10;
+            const b1x = px0 - (ux * L - nx * W) / 16, b1y = py0 - (uy * L - ny * W) / 9;
+            const b2x = px0 - (ux * L + nx * W) / 16, b2y = py0 - (uy * L + ny * W) / 9;
+            return `<polygon points="${px0.toFixed(2)},${py0.toFixed(2)} ${b1x.toFixed(2)},${b1y.toFixed(2)} ${b2x.toFixed(2)},${b2y.toFixed(2)}" fill="${fill}" stroke="#04070d" stroke-width="0.22" />`;
+          };
+
+          const showFuture = this.activeFilter === 'all' || this.activeFilter === 'future';
+          const showJumps = this.activeFilter === 'all' || this.activeFilter === 'jumps';
+          const showCosmic = this.activeFilter === 'all' || this.activeFilter === 'cosmic';
+
+          const opFuture = showFuture ? 1 : 0.14;
+          const opJumps = showJumps ? 1 : 0.14;
+          const opCosmic = showCosmic ? 1 : 0.14;
+
+          // Chronological Future War links (Crimson)
+          const f01 = makeQuad(p[0], p[1], 53, 66);
+          const f12 = makeQuad(p[1], p[2], 64, 62);
+          const f45 = makeQuad(p[4], p[5], 82, 56);
+
+          // Temporal Jump curved arcs (Electric Cyan)
+          const j23 = makeQuad(p[2], p[3], 36, 93);
+          const j34 = makeQuad(p[3], p[4], 44, 70);
+          const j56 = makeQuad(p[5], p[6], 62, 89);
+          const j67 = makeQuad(p[6], p[7], 58, 96);
+          const j89 = makeQuad(p[8], p[9], 56, 52);
+
+          // Cosmic & Convergence arcs (Violet Plasma & Gold)
+          const c78 = makeQuad(p[7], p[8], 72, 52);
+          const c910 = makeQuad(p[9], p[10], 77, 48);
+          const c810 = makeQuad(p[8], p[10], 76, 17);
+
+          // Faint multiverse pull beams into Omega Pin 10
+          const pull3 = makeQuad(p[3], p[10], 54, 48);
+          const pull5 = makeQuad(p[5], p[10], 92, 34);
+
+          svgEl.innerHTML = `
+            <defs>
+              <radialGradient id="eosOmegaGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#c084fc" stop-opacity="0.62" />
+                <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="${p[10].x}" cy="${p[10].y}" r="8.5" fill="url(#eosOmegaGlow)" opacity="${opCosmic}" />
+
+            <!-- Multiverse echo pull lines to Omega Convergence -->
+            <g opacity="${(opCosmic * 0.32).toFixed(2)}">
+              <path d="${pull3}" fill="none" stroke="#c084fc" stroke-width="0.32" stroke-dasharray="0.8 1.5" />
+              <path d="${pull5}" fill="none" stroke="#fbbf24" stroke-width="0.35" stroke-dasharray="0.8 1.4" />
+            </g>
+
+            <!-- Future War Chronological Paths (Crimson) -->
+            <g opacity="${opFuture}">
+              <path d="${f01}" class="eos-route-line" stroke="rgba(239,35,60,0.34)" stroke-width="1.35" />
+              <path d="${f01}" class="eos-route-line" stroke="#ef233c" stroke-width="0.52" />
+              <path d="${f12}" class="eos-route-line" stroke="rgba(239,35,60,0.34)" stroke-width="1.35" />
+              <path d="${f12}" class="eos-route-line" stroke="#ef233c" stroke-width="0.52" />
+              <path d="${f45}" class="eos-route-line" stroke="rgba(251,191,36,0.32)" stroke-width="1.35" />
+              <path d="${f45}" class="eos-route-line" stroke="#fbbf24" stroke-width="0.55" />
+              ${makeQuadArrow(p[0], p[1], 53, 66, '#ff4d6d', 0.56)}
+              ${makeQuadArrow(p[1], p[2], 64, 62, '#ff4d6d', 0.55)}
+              ${makeQuadArrow(p[4], p[5], 82, 56, '#fbbf24', 0.56)}
+            </g>
+
+            <!-- Temporal Jump Arcs (Electric Cyan) -->
+            <g opacity="${opJumps}">
+              <path d="${j23}" class="eos-route-jump" stroke="rgba(56,189,248,0.28)" stroke-width="1.45" />
+              <path d="${j23}" class="eos-route-jump" stroke="#38bdf8" stroke-width="0.55" />
+              <path d="${j34}" class="eos-route-jump" stroke="rgba(251,146,60,0.28)" stroke-width="1.3" />
+              <path d="${j34}" class="eos-route-jump" stroke="#fb923c" stroke-width="0.48" />
+              <path d="${j56}" class="eos-route-jump" stroke="rgba(56,189,248,0.28)" stroke-width="1.4" />
+              <path d="${j56}" class="eos-route-jump" stroke="#38bdf8" stroke-width="0.52" />
+              <path d="${j67}" class="eos-route-jump" stroke="rgba(34,197,94,0.28)" stroke-width="1.35" />
+              <path d="${j67}" class="eos-route-jump" stroke="#22c55e" stroke-width="0.5" />
+              <path d="${j89}" class="eos-route-jump" stroke="rgba(56,189,248,0.3)" stroke-width="1.35" />
+              <path d="${j89}" class="eos-route-jump" stroke="#7dd3fc" stroke-width="0.52" />
+              ${makeQuadArrow(p[2], p[3], 36, 93, '#38bdf8', 0.55)}
+              ${makeQuadArrow(p[3], p[4], 44, 70, '#fb923c', 0.58)}
+              ${makeQuadArrow(p[5], p[6], 62, 89, '#38bdf8', 0.54)}
+              ${makeQuadArrow(p[6], p[7], 58, 96, '#22c55e', 0.56)}
+              ${makeQuadArrow(p[8], p[9], 56, 52, '#7dd3fc', 0.54)}
+            </g>
+
+            <!-- Cosmic & Convergence Paths (Violet Plasma) -->
+            <g opacity="${opCosmic}">
+              <path d="${c78}" class="eos-route-cosmic" stroke="rgba(168,85,247,0.34)" stroke-width="1.45" />
+              <path d="${c78}" class="eos-route-cosmic" stroke="#c084fc" stroke-width="0.55" />
+              <path d="${c910}" class="eos-route-cosmic" stroke="rgba(192,132,252,0.34)" stroke-width="1.45" />
+              <path d="${c910}" class="eos-route-cosmic" stroke="#e879f9" stroke-width="0.55" />
+              <path d="${c810}" class="eos-route-cosmic" stroke="rgba(192,132,252,0.38)" stroke-width="1.5" />
+              <path d="${c810}" class="eos-route-cosmic" stroke="#c084fc" stroke-width="0.6" />
+              ${makeQuadArrow(p[7], p[8], 72, 52, '#c084fc', 0.56)}
+              ${makeQuadArrow(p[9], p[10], 77, 48, '#e879f9', 0.56)}
+              ${makeQuadArrow(p[8], p[10], 76, 17, '#c084fc', 0.55)}
+            </g>
+          `;
+        },
+
+        updateOverlay() {
+          const lang = this.getLang();
+          const pinsEl = $('eos-map-pins');
+          const stripEl = $('eos-map-strip');
+          const overlayEl = $('eos-map-overlay-card');
+
+          if (pinsEl) {
+            pinsEl.querySelectorAll('[data-eos-map-id]').forEach((btn) => {
+              btn.classList.toggle('is-active', Number(btn.dataset.eosMapId) === this.activeId);
+            });
+          }
+          if (stripEl) {
+            stripEl.querySelectorAll('[data-eos-map-id]').forEach((btn) => {
+              const nid = Number(btn.dataset.eosMapId);
+              const node = EOS_MAP_NODES[nid];
+              const isAct = nid === this.activeId;
+              const isDim = this.activeFilter !== 'all' && node && node.era !== this.activeFilter;
+              const activeCls = node && node.pinTone === 'live'
+                ? 'border-emerald-400 bg-emerald-600 text-white'
+                : node && node.era === 'cosmic'
+                  ? 'border-purple-300 bg-purple-600 text-white'
+                  : node && node.era === 'jumps'
+                    ? 'border-sky-300 bg-sky-600 text-white'
+                    : 'border-red-300 bg-[var(--t-red)] text-white';
+              const idleCls = isDim
+                ? 'border-white/10 bg-black/40 text-slate-500 opacity-50'
+                : 'border-white/15 bg-[#0a0f1a]/90 text-slate-200 hover:border-sky-400/60 hover:text-white';
+              btn.className = `inline-flex items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 shrink-0 transition cursor-pointer ${isAct ? activeCls : idleCls}`;
+            });
+          }
+
+          if (!overlayEl) return;
+          const node = EOS_MAP_NODES.find((n) => n.id === this.activeId) || EOS_MAP_NODES[0];
+          const ep = SEASON_ONE_EPISODES[node.epIndex] || SEASON_ONE_EPISODES[0];
+          const hasYt = Boolean(ep.youtubeUrl && ep.youtubeUrl.trim());
+          const ytChannelSubUrl = ((config.links && config.links.youtube) || 'https://www.youtube.com/@Echoes_of_Skynet') + '?sub_confirmation=1';
+          const href = hasYt ? ep.youtubeUrl.trim() : ytChannelSubUrl;
+          const imgSrc = ARTWORK[ep.cover] || ARTWORK.u_film0;
+          const titleText = this.loc(ep.title);
+          const relText = this.loc(ep.releaseDate);
+          const summaryText = this.loc(node.summary);
+          const jumpText = this.loc(node.jumpTag);
+          const placeText = this.loc(node.place);
+
+          const statusText = hasYt
+            ? (lang === 'pt' ? '● NO AR NO YOUTUBE' : lang === 'es' ? '● EN VIVO EN YOUTUBE' : '● LIVE ON YOUTUBE')
+            : (relText ? `📅 ${relText}` : (lang === 'pt' ? 'EM PRODUÇÃO' : lang === 'es' ? 'EN PRODUCCIÓN' : 'IN PRODUCTION'));
+          const statusCls = hasYt
+            ? 'bg-emerald-400 text-[#03150e]'
+            : 'border border-amber-400/60 bg-amber-950/90 text-amber-200';
+          const ytBtnText = hasYt
+            ? (lang === 'pt' ? 'ASSISTIR NO YOUTUBE ↗' : lang === 'es' ? 'VER EN YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗')
+            : (lang === 'pt' ? `YOUTUBE • ${relText || 'EM BREVE'} ↗` : lang === 'es' ? `YOUTUBE • ${relText || 'PRONTO'} ↗` : `YOUTUBE • ${relText || 'COMING SOON'} ↗`);
+          const ytBtnCls = hasYt
+            ? 'bg-[#ff0033] hover:bg-[#e0002d] text-white border border-[#ff4d6d]/65 shadow-[0_6px_20px_rgba(255,0,51,0.38)]'
+            : 'bg-[#ff0033]/18 hover:bg-[#ff0033] text-white border border-[#ff0033]/65';
+          const ytSvg = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
+
+          const overlayTone = hasYt ? 'is-live' : node.era === 'cosmic' ? 'is-cosmic' : node.isJump ? 'is-jump' : '';
+          const heroChar = ECHOES_CHARACTERS.find((c) => c.id === node.heroId) || null;
+          const threatChar = ECHOES_CHARACTERS.find((c) => c.id === node.threatId) || null;
+          const subThreatChar = node.subThreatId ? (ECHOES_CHARACTERS.find((c) => c.id === node.subThreatId) || null) : null;
+
+          const charLbl = lang === 'pt' ? 'PROTAGONISTA / FOCO' : lang === 'es' ? 'PROTAGONISTA / FOCO' : 'KEY CHARACTER';
+          const threatBadgeLbl = lang === 'pt' ? '☠️ PERIGO / DESAFIO' : lang === 'es' ? '☠️ PELIGRO / DESAFÍO' : '☠️ THREAT / CHALLENGE';
+
+          const threatCardHtml = threatChar ? `
+            <div class="eos-map-threat-card">
+              ${heroChar ? `
+                <button type="button" data-eos-map-char="${heroChar.id}" class="eos-map-hero-row">
+                  <img src="${escapeHtml(heroChar.img)}" alt="${escapeHtml(this.loc(heroChar.name))}" class="eos-map-hero-avatar" />
+                  <div class="min-w-0">
+                    <div class="font-mono-hud eos-map-hero-kicker">${charLbl}</div>
+                    <div class="eos-map-hero-name">${escapeHtml(this.loc(heroChar.name))}</div>
+                  </div>
+                </button>
+              ` : ''}
+              <button type="button" data-eos-map-char="${threatChar.id}" class="relative block aspect-video w-full overflow-hidden bg-black group border-b border-red-500/35 cursor-pointer text-left">
+                <img src="${escapeHtml(threatChar.img)}" alt="${escapeHtml(this.loc(threatChar.name))}" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                <span class="font-mono-hud eos-map-threat-pill">${threatBadgeLbl}</span>
+              </button>
+              <div class="p-2.5 space-y-1">
+                <div class="eos-map-threat-name">${escapeHtml(this.loc(threatChar.name))}</div>
+                <p class="eos-map-threat-desc">${escapeHtml(this.loc(node.danger))}</p>
+                ${subThreatChar ? `
+                  <button type="button" data-eos-map-char="${subThreatChar.id}" class="mt-1 w-full flex items-center gap-1.5 rounded border border-red-400/35 bg-red-950/55 px-1.5 py-1 hover:border-red-300 transition text-left cursor-pointer">
+                    <img src="${escapeHtml(subThreatChar.img)}" alt="${escapeHtml(this.loc(subThreatChar.name))}" class="eos-map-sub-thumb" />
+                    <span class="font-mono-hud eos-map-sub-label">+ ${escapeHtml(this.loc(subThreatChar.name))}</span>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          ` : '';
+
+          overlayEl.innerHTML = `
+            <div class="eos-map-overlay-card ${overlayTone}">
+              <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="relative block aspect-video w-full overflow-hidden bg-black group border-b border-white/15">
+                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(titleText)}" class="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" />
+                <span class="font-mono-hud absolute top-2 left-2 rounded bg-black/85 border border-white/25 px-2 py-0.5 text-[10px] font-bold text-white">${node.icon} ${String(node.id).padStart(2, '0')}/10 • ${escapeHtml(node.year)}</span>
+                ${ep.duration ? `<span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-2 py-0.5 text-[10px] font-bold text-white">${escapeHtml(ep.duration)}</span>` : ''}
+              </a>
+              <div class="p-3.5 space-y-2">
+                <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
+                  <span class="rounded px-2 py-0.5 text-[9px] font-black uppercase tracking-wider bg-[var(--t-red)] text-white">${escapeHtml(ep.code)}</span>
+                  <span class="rounded px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${statusCls}">${escapeHtml(statusText)}</span>
+                </div>
+                <div class="eos-map-jump-banner ${node.era === 'cosmic' ? 'is-cosmic' : ''}">
+                  <span class="truncate">${escapeHtml(jumpText)}</span>
+                </div>
+                <h3 class="text-sm lg:text-[15px] font-black text-white leading-snug">${escapeHtml(titleText)}</h3>
+                <div class="font-mono-hud text-[10px] font-bold uppercase text-sky-300 truncate">${node.icon} ${escapeHtml(placeText)}</div>
+                <p class="text-[11px] text-slate-300 leading-snug">${escapeHtml(summaryText)}</p>
+                <div class="pt-1">
+                  <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="${ytBtnCls} font-mono-hud w-full inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[11px] font-bold uppercase tracking-wider transition">
+                    ${ytSvg}
+                    <span>${escapeHtml(ytBtnText)}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            ${threatCardHtml}
+          `;
+
+          overlayEl.querySelectorAll('[data-eos-map-char]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              CharactersEngine.openModal(Number(btn.dataset.eosMapChar));
+            });
+          });
+        },
+
+        render() {
+          const pinsEl = $('eos-map-pins');
+          const stripEl = $('eos-map-strip');
+          if (!pinsEl) return;
+
+          this.buildSvgRoutes();
+
+          pinsEl.innerHTML = EOS_MAP_NODES.map((node) => {
+            const ep = SEASON_ONE_EPISODES[node.epIndex] || SEASON_ONE_EPISODES[0];
+            const hasYt = Boolean(ep.youtubeUrl && ep.youtubeUrl.trim());
+            const isDim = this.activeFilter !== 'all' && node.era !== this.activeFilter;
+            const isAct = node.id === this.activeId;
+            const toneCls = hasYt
+              ? 'eos-map-pin-live'
+              : node.pinTone === 'prehistoric'
+                ? 'eos-map-pin-prehistoric'
+                : node.pinTone === 'gold'
+                  ? 'eos-map-pin-gold'
+                  : node.pinTone === 'swarm'
+                    ? 'eos-map-pin-swarm'
+                    : node.pinTone === 'cosmic'
+                      ? 'eos-map-pin-cosmic'
+                      : node.pinTone === 'jump'
+                        ? 'eos-map-pin-jump'
+                        : '';
+            const edgeCls = node.x <= 24 ? 'eos-map-pin-left' : node.x >= 76 ? 'eos-map-pin-right' : '';
+            const numStr = String(node.id).padStart(2, '0');
+            const shortEpTitle = this.loc(ep.title).replace(/^ECHOES OF SKYNET:\s*/i, '');
+            return `
+              <button type="button" data-eos-map-id="${node.id}" style="left:${node.x}%;top:${node.y}%;" class="eos-map-pin ${toneCls} ${edgeCls} ${isAct ? 'is-active' : ''} ${isDim ? 'is-dimmed' : ''}" aria-label="${escapeHtml(ep.code)} (${escapeHtml(node.year)}) — ${escapeHtml(shortEpTitle)}">
+                <span class="eos-map-pin-icon" aria-hidden="true">${node.icon}</span>
+                <span class="eos-map-pin-num">${numStr}</span>
+                <span class="eos-map-pin-year">${escapeHtml(node.year)}</span>
+                <span class="eos-map-tooltip">${escapeHtml(ep.code)} • ${escapeHtml(node.year)} • ${escapeHtml(shortEpTitle)}</span>
+              </button>
+            `;
+          }).join('');
+
+          if (stripEl) {
+            stripEl.innerHTML = EOS_MAP_NODES.map((node) => {
+              const numStr = String(node.id).padStart(2, '0');
+              return `<button type="button" data-eos-map-id="${node.id}" class="inline-flex items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 shrink-0 transition cursor-pointer"><span>${node.icon}</span><span>${numStr}</span><span class="text-[9px] opacity-80">${escapeHtml(node.year)}</span></button>`;
+            }).join('');
+          }
+
+          this.updateOverlay();
+        },
+
+        init() {
+          document.querySelectorAll('#eos-map-era-filters [data-era-filter]').forEach((btn) => {
+            btn.addEventListener('click', () => this.setFilter(btn.dataset.eraFilter, true));
+          });
+
+          const pinsEl = $('eos-map-pins');
+          if (pinsEl) {
+            pinsEl.addEventListener('mouseover', (e) => {
+              const pin = e.target.closest('[data-eos-map-id]');
+              if (pin) {
+                this.stopTour();
+                this.selectNode(Number(pin.dataset.eosMapId));
+              }
+            });
+          }
+
+          document.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-eos-map-id]');
+            if (btn) {
+              SoundFX.click();
+              this.stopTour();
+              this.selectNode(Number(btn.dataset.eosMapId));
+            }
+          });
+
+          const btnPrev = $('btn-eos-map-prev');
+          const btnNext = $('btn-eos-map-next');
+          const btnTour = $('btn-eos-map-tour');
+          if (btnPrev) btnPrev.addEventListener('click', () => { SoundFX.click(); this.stopTour(); this.stepNode(-1); });
+          if (btnNext) btnNext.addEventListener('click', () => { SoundFX.click(); this.stopTour(); this.stepNode(1); });
+          if (btnTour) {
+            btnTour.addEventListener('click', () => {
+              SoundFX.click();
+              if (this.tourTimer) {
+                this.stopTour();
+              } else {
+                const l = this.getLang();
+                const lbl = $('label-eos-map-tour');
+                if (lbl) lbl.textContent = l === 'pt' ? 'PARAR TOUR' : l === 'es' ? 'PARAR TOUR' : 'STOP TOUR';
+                if (btnTour.firstChild) btnTour.firstChild.textContent = '⏸ ';
+                this.tourTimer = setInterval(() => this.stepNode(1), 3600);
+              }
+            });
+          }
+
+          this.render();
+        }
+      };
+
+      // =========================================================
       // 17. INDIVIDUAL TAB VIEW NAVIGATION (1 SECTION PER PAGE)
       // =========================================================
       const NavScrollSpyEngine = {
         sectionIds: [
           'home',
           'skynet-universe',
+          'timeline-map',
           'characters',
           'terminator-movies',
           'quiz',
@@ -7438,6 +8791,7 @@
           lore: 'skynet-universe',
           extra: 'skynet-universe',
           'behind-the-scenes': 'skynet-universe',
+          map: 'timeline-map',
           leaderboard: 'quiz'
         },
         currentId: 'home',
@@ -7446,6 +8800,16 @@
         wheelResetTimer: null,
         lastScrollChangeAt: 0,
         lastScrollY: 0,
+
+        isPhoneViewport() {
+          return window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+        },
+
+        getActiveSectionIds() {
+          return this.isPhoneViewport()
+            ? this.sectionIds.filter((id) => id !== 'timeline-map')
+            : this.sectionIds;
+        },
 
         getHeaderHeight() {
           const header = $('main-header');
@@ -7487,7 +8851,11 @@
         switchTab(rawId, { updateHash = true, smoothSubScroll = true, direction = 'down' } = {}) {
           const resolved = this.resolveTarget(rawId);
           if (!resolved) return;
-          const { tabId, subId } = resolved;
+          let { tabId, subId } = resolved;
+          if (tabId === 'timeline-map' && this.isPhoneViewport()) {
+            tabId = 'skynet-universe';
+            subId = null;
+          }
           const tabChanged = tabId !== this.currentId;
 
           if (tabChanged && typeof VoiceReaderEngine !== 'undefined') {
@@ -7496,6 +8864,12 @@
           if (tabChanged && tabId !== 'skynet-universe' && typeof MusicClipsEngine !== 'undefined') {
             MusicClipsEngine.closePlayer();
           }
+          if (tabChanged && tabId !== 'timeline-map' && typeof TimelineMapEngine !== 'undefined') {
+            TimelineMapEngine.stopTour();
+          }
+
+          const mainEl = document.querySelector('main');
+          if (mainEl) mainEl.classList.toggle('is-wide-map', tabId === 'timeline-map');
 
           const enterClass = direction === 'up' ? 'tab-panel-enter-up' : 'tab-panel-enter';
           document.querySelectorAll('[data-tab-panel]').forEach((panel) => {
@@ -7579,19 +8953,20 @@
           this.wheelResetTimer = setTimeout(() => { this.wheelDelta = 0; }, 280);
 
           const threshold = 55;
-          const idx = this.sectionIds.indexOf(this.currentId);
+          const ids = this.getActiveSectionIds();
+          const idx = ids.indexOf(this.currentId);
           if (idx < 0) return;
 
-          if (this.wheelDelta >= threshold && idx < this.sectionIds.length - 1) {
+          if (this.wheelDelta >= threshold && idx < ids.length - 1) {
             this.wheelDelta = 0;
             this.wheelLockUntil = now + 680;
             SoundFX.click();
-            this.switchTab(this.sectionIds[idx + 1], { updateHash: true, direction: 'down' });
+            this.switchTab(ids[idx + 1], { updateHash: true, direction: 'down' });
           } else if (this.wheelDelta <= -threshold && idx > 0) {
             this.wheelDelta = 0;
             this.wheelLockUntil = now + 680;
             SoundFX.click();
-            this.switchTab(this.sectionIds[idx - 1], { updateHash: true, direction: 'up' });
+            this.switchTab(ids[idx - 1], { updateHash: true, direction: 'up' });
           }
         },
 
@@ -7614,6 +8989,12 @@
           }, { passive: true });
 
           window.addEventListener('wheel', (e) => this.handleWheel(e), { passive: true });
+
+          window.addEventListener('resize', () => {
+            if (this.currentId === 'timeline-map' && this.isPhoneViewport()) {
+              this.switchTab('skynet-universe', { updateHash: true, smoothSubScroll: false });
+            }
+          });
 
           window.addEventListener('hashchange', () => {
             const hash = (window.location.hash || '').slice(1);
@@ -7718,7 +9099,7 @@
         },
 
         stepSection(delta) {
-          const ids = NavScrollSpyEngine.sectionIds;
+          const ids = NavScrollSpyEngine.getActiveSectionIds();
           const idx = Math.max(0, ids.indexOf(NavScrollSpyEngine.currentId));
           const nextIdx = (idx + delta + ids.length) % ids.length;
           const nextId = ids[nextIdx];
@@ -8019,6 +9400,7 @@
       BehindTheScenesEngine.init();
       MusicClipsEngine.init();
       CharactersEngine.init();
+      TimelineMapEngine.init();
       NavScrollSpyEngine.init();
       TVRemoteNavEngine.init();
     })();
