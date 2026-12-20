@@ -8,7 +8,7 @@
   <meta name="description" content="Official Echoes of Skynet (@Echoes_of_Skynet) YouTube channel portal featuring a 10-scene cinematic background reel, live channel telemetry, featured video gallery, and interactive T-800 HUD Trivia Quiz." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Echoes of Skynet — Official Sci-Fi Universe Portal" />
-  <meta property="og:description" content="Season 1 films, Skynet POV Lore, Music Clips, Behind the Scenes & interactive T-800 Quiz by Clever Tales Studios." />
+  <meta property="og:description" content="Season 1 films, Skynet Temporal War Map, Characters Codex, Skynet POV Lore & interactive T-800 Quiz by Clever Tales Studios." />
   <meta property="og:image" content="https://studioclever.github.io/clever-tales-studios/assets/posters/poster_echoes_of_skynet.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="./assets/tailwind.min.css?v=16" />
@@ -1708,7 +1708,7 @@
           </a>
         </div>
 
-        <!-- Prominent Universe Sub-Navigation Bar: Season 1 | Season 2 | Music | Lore Explained | Extra (BTS) -->
+        <!-- Prominent Universe Sub-Navigation Bar: Season 1 | Season 2 | Lore Explained -->
         <div id="universe-subtabs" role="tablist" aria-label="Echoes of Skynet Universe sections" class="flex flex-wrap items-center gap-2 sm:gap-2.5 rounded-xl border border-white/20 bg-[#070a10]/95 p-2 sm:p-2.5 font-mono-hud text-xs sm:text-sm shadow-lg">
           <button type="button" role="tab" aria-selected="true" data-universe-tab="season1" class="universe-subtab is-active flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-black uppercase tracking-wider">
             <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -1720,17 +1720,9 @@
             <span class="rounded border border-white/20 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-300" data-i18n="univ_coming_soon">COMING SOON</span>
           </button>
           <span aria-hidden="true" class="hidden md:inline text-white/20 font-bold select-none px-0.5">|</span>
-          <button type="button" role="tab" aria-selected="false" data-universe-tab="music" class="universe-subtab flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-black uppercase tracking-wider">
-            <span aria-hidden="true">🎵</span>
-            <span data-i18n="nav_music">MUSIC</span>
-          </button>
           <button type="button" role="tab" aria-selected="false" data-universe-tab="lore" class="universe-subtab flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-black uppercase tracking-wider">
             <span aria-hidden="true">📖</span>
             <span data-i18n="lore_title">LORE EXPLAINED</span>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-universe-tab="extra" class="universe-subtab flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-black uppercase tracking-wider">
-            <span aria-hidden="true">🎬</span>
-            <span data-i18n="extra_title">EXTRA — BEHIND THE SCENES</span>
           </button>
         </div>
 
@@ -1782,36 +1774,7 @@
           </div>
         </div>
 
-        <!-- SUB-PANEL 3: MUSIC CLIPS (MOVED INSIDE ECHOES UNIVERSE) -->
-        <div id="universe-panel-music" class="hidden space-y-5">
-          <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 flex flex-wrap items-center justify-between gap-3 font-mono-hud text-xs">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-1.5 rounded-md border border-[rgba(var(--t-accent-rgb),0.5)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 font-bold uppercase text-[var(--t-accent-light)]">
-                <span>🎵</span>
-                <span data-i18n="music_badge">OFFICIAL MUSIC VIDEOS</span>
-              </span>
-              <span id="music-summary-text" class="text-slate-200 font-bold uppercase">1 MUSIC CLIP • ECHOES OF SKYNET OST</span>
-            </div>
-            <span id="music-count-badge" class="rounded border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 text-amber-200 font-black uppercase">1 TRACK • MORE COMING</span>
-          </div>
-
-          <div id="music-player-stage" class="hidden hud-frame rounded-lg overflow-hidden bg-black border-[rgba(var(--t-accent-rgb),0.6)]">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#080b11]/95 px-4 py-2.5 font-mono-hud text-xs">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-red)] animate-pulse shrink-0"></span>
-                <span id="music-player-title" class="truncate font-black uppercase text-white">NOW PLAYING</span>
-              </div>
-              <button id="btn-music-close-player" type="button" data-i18n="music_close_player" class="rounded border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold uppercase text-slate-200 hover:border-[var(--t-red)] hover:text-white transition">
-                ✕ CLOSE PLAYER
-              </button>
-            </div>
-            <div id="music-player-frame" class="aspect-video w-full bg-black"></div>
-          </div>
-
-          <div id="music-clips-list" class="space-y-4"></div>
-        </div>
-
-        <!-- SUB-PANEL 4: LORE EXPLAINED (MOVED INSIDE ECHOES UNIVERSE) -->
+        <!-- SUB-PANEL 3: LORE EXPLAINED (INSIDE ECHOES UNIVERSE) -->
         <div id="universe-panel-lore" class="hidden space-y-5">
           <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 flex flex-wrap items-center justify-between gap-3 font-mono-hud text-xs">
             <div class="flex flex-wrap items-center gap-2">
@@ -1829,37 +1792,6 @@
           </div>
 
           <div id="lore-videos-list" class="space-y-4"></div>
-        </div>
-
-        <!-- SUB-PANEL 5: EXTRA — BEHIND THE SCENES (MOVED INSIDE ECHOES UNIVERSE) -->
-        <div id="universe-panel-extra" class="hidden space-y-5">
-          <div id="behind-the-scenes" class="space-y-5">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono-hud text-xs">
-              <div class="hud-frame rounded-lg p-4 bg-[#080b11]/95 flex items-center gap-3">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] text-base">✍</span>
-                <div>
-                  <div data-i18n="bts_pill_1_title" class="font-bold text-white uppercase">SCRIPT &amp; DIRECTION</div>
-                  <div data-i18n="bts_pill_1_sub" class="text-[11px] text-slate-400">Original lore &amp; storyboards</div>
-                </div>
-              </div>
-              <div class="hud-frame rounded-lg p-4 bg-[#080b11]/95 flex items-center gap-3">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-sky-400/45 bg-sky-500/14 text-base">🎬</span>
-                <div>
-                  <div data-i18n="bts_pill_2_title" class="font-bold text-white uppercase">GENERATION &amp; VFX</div>
-                  <div data-i18n="bts_pill_2_sub" class="text-[11px] text-slate-400">Scene design &amp; visual craft</div>
-                </div>
-              </div>
-              <div class="hud-frame rounded-lg p-4 bg-[#080b11]/95 flex items-center gap-3">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-emerald-400/45 bg-emerald-500/14 text-base">🎛</span>
-                <div>
-                  <div data-i18n="bts_pill_3_title" class="font-bold text-white uppercase">EDITING &amp; SOUND</div>
-                  <div data-i18n="bts_pill_3_sub" class="text-[11px] text-slate-400">Cutting, color &amp; audio mix</div>
-                </div>
-              </div>
-            </div>
-
-            <div id="bts-episodes-list" class="space-y-3"></div>
-          </div>
         </div>
       </section>
 
@@ -3708,10 +3640,8 @@
           if (typeof renderAboutSection === 'function') renderAboutSection();
           if (typeof renderVideos === 'function') renderVideos();
           if (typeof SeasonOneEngine !== 'undefined') SeasonOneEngine.render();
-          if (typeof BehindTheScenesEngine !== 'undefined') BehindTheScenesEngine.render();
           if (typeof TerminatorMoviesEngine !== 'undefined') TerminatorMoviesEngine.render();
           if (typeof LoreExplainedEngine !== 'undefined') LoreExplainedEngine.render();
-          if (typeof MusicClipsEngine !== 'undefined') MusicClipsEngine.render();
           if (typeof CharactersEngine !== 'undefined') CharactersEngine.render();
           if (typeof TimelineMapEngine !== 'undefined') TimelineMapEngine.render();
           if (typeof CommunityPulseEngine !== 'undefined') {
@@ -7347,11 +7277,8 @@
         activeSubTab: 'season1',
 
         setSubTab(tabId, announce = false) {
-          const allTabs = ['season1', 'season2', 'music', 'lore', 'extra'];
+          const allTabs = ['season1', 'season2', 'lore'];
           const valid = allTabs.includes(tabId) ? tabId : 'season1';
-          if (this.activeSubTab === 'music' && valid !== 'music' && typeof MusicClipsEngine !== 'undefined') {
-            MusicClipsEngine.closePlayer();
-          }
           this.activeSubTab = valid;
           if (announce) SoundFX.click();
 
@@ -7364,402 +7291,6 @@
           allTabs.forEach((id) => {
             const panel = $(`universe-panel-${id}`);
             if (panel) panel.classList.toggle('hidden', id !== valid);
-          });
-        }
-      };
-
-      // =========================================================
-      // 16C. BEHIND THE SCENES (1 MAKING-OF EVERY 2 CHAPTERS)
-      // Status options: 'ready' | 'editing' | 'planned'
-      // =========================================================
-      const BTS_EPISODES = [
-        {
-          code: 'BTS #00',
-          covers: 'TRAILER',
-          status: 'ready',
-          progress: 100,
-          cover: 'u_film0',
-          youtubeUrl: 'https://youtu.be/wpGskznbjMk',
-          title: {
-            en: 'Behind the Scenes — Echoes of Skynet Trailer & Director Setup',
-            pt: 'Bastidores — Trailer Oficial & Visão do Diretor',
-            es: 'Detrás de Cámaras — Tráiler Oficial y Visión del Director'
-          },
-          desc: {
-            en: 'Creator intro, creative direction, and how the Echoes of Skynet editing workflow comes together.',
-            pt: 'Apresentação do criador, direção criativa e como o fluxo de edição do Echoes of Skynet funciona.',
-            es: 'Presentación del creador, dirección creativa y cómo funciona el flujo de edición de Echoes of Skynet.'
-          }
-        },
-        {
-          code: 'BTS #01',
-          covers: 'CH. 1 + 2',
-          status: 'editing',
-          progress: 40,
-          cover: 'b_bts01',
-          youtubeUrl: '',
-          title: {
-            en: 'Making Of Chapters 1 & 2 — Uprising & Reckoning',
-            pt: 'Bastidores dos Capítulos 1 e 2 — Uprising & Reckoning',
-            es: 'Making-Of Capítulos 1 y 2 — Uprising y Reckoning'
-          },
-          desc: {
-            en: 'Step-by-step look at scriptwriting, visual scene generation, editing timeline, and custom sound design.',
-            pt: 'Passo a passo do roteiro, geração visual das cenas, linha do tempo da edição e design de som.',
-            es: 'Paso a paso del guion, generación visual de escenas, línea de tiempo de edición y diseño de sonido.'
-          }
-        },
-        {
-          code: 'BTS #02',
-          covers: 'CH. 3 + 4',
-          status: 'planned',
-          progress: 0,
-          cover: 'b_bts02',
-          youtubeUrl: '',
-          title: {
-            en: 'Making Of Chapters 3 & 4 — Extinction & Experiment X',
-            pt: 'Bastidores dos Capítulos 3 e 4 — Extinction & Experiment X',
-            es: 'Making-Of Capítulos 3 y 4 — Extinction y Experiment X'
-          },
-          desc: {
-            en: 'Released right after Chapters 3 and 4 — prehistoric dinosaurs, daytime aerial warfare, visual continuity, and editing.',
-            pt: 'Lançado logo após os Capítulos 3 e 4 — dinossauros pré-históricos, combate aéreo diurno, continuidade visual e edição.',
-            es: 'Publicado tras los Capítulos 3 y 4 — dinosaurios prehistóricos, combate aéreo diurno, continuidad visual y edición.'
-          }
-        },
-        {
-          code: 'BTS #03',
-          covers: 'CH. 5 + 6',
-          status: 'planned',
-          progress: 0,
-          cover: 'b_bts03',
-          youtubeUrl: '',
-          title: {
-            en: 'Making Of Chapters 5 & 6 — Ascension & 1944',
-            pt: 'Bastidores dos Capítulos 5 e 6 — Ascension & 1944',
-            es: 'Making-Of Capítulos 5 y 6 — Ascension y 1944'
-          },
-          desc: {
-            en: 'Released right after Chapters 5 and 6 — Skynet God halo VFX, WWII trenches, color grading & sound mix.',
-            pt: 'Lançado logo após os Capítulos 5 e 6 — efeitos do Skynet God Halo, visual da 2ª Guerra, cor e som.',
-            es: 'Publicado tras los Capítulos 5 y 6 — efectos del Skynet God Halo, estética WWII, color y mezcla.'
-          }
-        },
-        {
-          code: 'BTS #04',
-          covers: 'CH. 7 + 8',
-          status: 'planned',
-          progress: 0,
-          cover: 'b_bts04',
-          youtubeUrl: '',
-          title: {
-            en: 'Making Of Chapters 7 & 8 — Swarm & The Architects',
-            pt: 'Bastidores dos Capítulos 7 e 8 — Swarm & The Architects',
-            es: 'Making-Of Capítulos 7 y 8 — Swarm y The Architects'
-          },
-          desc: {
-            en: 'Released right after Chapters 7 and 8 — subterranean action, cosmic visuals, and cinematic audio layers.',
-            pt: 'Lançado logo após os Capítulos 7 e 8 — ação subterrânea, visuais cósmicos e camadas sonoras.',
-            es: 'Publicado tras los Capítulos 7 y 8 — acción subterránea, visuales cósmicos y capas de sonido.'
-          }
-        },
-        {
-          code: 'BTS #05',
-          covers: 'CH. 9 + 10',
-          status: 'planned',
-          progress: 0,
-          cover: 'b_bts05',
-          youtubeUrl: '',
-          title: {
-            en: 'Making Of Chapters 9 & 10 — 2026 & Convergence (Finale)',
-            pt: 'Bastidores dos Capítulos 9 e 10 — 2026 & Convergence (Final)',
-            es: 'Making-Of Capítulos 9 y 10 — 2026 y Convergence (Final)'
-          },
-          desc: {
-            en: 'Released right after the Season 1 Finale — full behind-the-scenes look at the multiverse climax and editing.',
-            pt: 'Lançado logo após o final da Temporada 1 — tudo sobre a criação, geração e edição do clímax final.',
-            es: 'Publicado tras el final de la Temporada 1 — todo sobre la creación, generación y edición del clímax final.'
-          }
-        }
-      ];
-
-      const BehindTheScenesEngine = {
-        init() {
-          this.render();
-        },
-
-        render() {
-          const listEl = $('bts-episodes-list');
-          if (!listEl) return;
-          const lang = ['en', 'pt', 'es'].includes(I18nEngine.lang) ? I18nEngine.lang : 'en';
-
-          listEl.innerHTML = BTS_EPISODES.map((ep) => {
-            const imgSrc = ARTWORK[ep.cover] || ARTWORK.b_bts00;
-            const titleText = (ep.title && (ep.title[lang] || ep.title.en)) || ep.code;
-            const descText = (ep.desc && (ep.desc[lang] || ep.desc.en)) || '';
-            const hasLink = Boolean(ep.youtubeUrl && ep.youtubeUrl.trim());
-            const isReady = ep.status === 'ready';
-            const isEditing = ep.status === 'editing';
-            const pct = Math.max(0, Math.min(100, Number(ep.progress) || 0));
-
-            let badgeClass = 'bg-slate-700/90 text-slate-200 border-white/15';
-            let badgeText = I18nEngine.t('s1_status_planned');
-            let borderClass = 'border-white/10 hover:border-white/30';
-            let barClass = 'bg-slate-500';
-
-            if (isReady) {
-              badgeClass = 'bg-emerald-500 text-black border-emerald-400';
-              badgeText = I18nEngine.t('s1_status_ready');
-              borderClass = 'border-emerald-500/60 hover:border-emerald-400';
-              barClass = 'bg-emerald-400';
-            } else if (isEditing) {
-              badgeClass = 'bg-amber-400 text-black border-amber-300';
-              badgeText = I18nEngine.t('s1_status_editing');
-              borderClass = 'border-amber-400/55 hover:border-amber-400';
-              barClass = 'bg-amber-400';
-            }
-
-            const ytChannelSubUrl = ((config.links && config.links.youtube) || 'https://www.youtube.com/@Echoes_of_Skynet') + '?sub_confirmation=1';
-            const targetUrl = hasLink ? ep.youtubeUrl.trim() : ytChannelSubUrl;
-            const ytIconSvg = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
-            const ytSqPlaySvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.8 6.8v10.4L17.8 12 8.8 6.8z"/></svg>';
-            const mobileRightAction = hasLink
-              ? `<a href="${escapeHtml(ep.youtubeUrl.trim())}" target="_blank" rel="noopener noreferrer" class="mobile-yt-sq-btn" aria-label="${escapeHtml(I18nEngine.t('s1_btn_watch'))} — ${escapeHtml(titleText)}" title="${escapeHtml(I18nEngine.t('s1_btn_watch'))}">${ytSqPlaySvg}</a>`
-              : `<span class="mobile-soon-badge">${escapeHtml(I18nEngine.t('univ_coming_soon'))}</span>`;
-
-            const inner = `
-              <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="ep-desktop-cover-link" aria-label="${escapeHtml(titleText)}"></a>
-              <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black">
-                <img src="${imgSrc}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-                <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-2 py-0.5 text-[10px] font-bold text-slate-100 shadow">${escapeHtml(ep.covers)}</span>
-              </div>
-
-              <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
-                <div class="space-y-2 min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
-                    <span class="rounded bg-[var(--t-red)] px-2 py-0.5 text-[10px] font-black text-white shadow">${escapeHtml(ep.code)}</span>
-                    <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow ${badgeClass}">${escapeHtml(badgeText)}</span>
-                  </div>
-                  <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
-                    ${escapeHtml(titleText)}
-                  </h3>
-                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(descText)}</p>
-                  ${pct > 0 && !isReady ? `
-                    <div class="flex items-center gap-2.5 pt-0.5">
-                      <div class="flex items-center gap-2.5 flex-1 max-w-xs">
-                        <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
-                          <div class="h-full ${barClass}" style="width: ${pct}%;"></div>
-                        </div>
-                        <span class="font-mono-hud text-[11px] font-bold text-slate-300">${pct}%</span>
-                      </div>
-                      ${mobileRightAction}
-                    </div>
-                  ` : `
-                    <div class="mobile-ep-action-row">${mobileRightAction}</div>
-                  `}
-                </div>
-
-                <div class="ep-desktop-cta shrink-0">
-                  ${isReady && hasLink
-                    ? `<span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">${ytIconSvg}<span>${escapeHtml(I18nEngine.t('s1_btn_watch'))}</span></span>`
-                    : (hasLink
-                      ? `<span class="hud-btn-steel font-mono-hud inline-flex items-center gap-1.5 rounded border-amber-400/60 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-amber-200"><span class="text-[#ff0033]">${ytIconSvg}</span><span>${escapeHtml(I18nEngine.t('s1_btn_premiere'))}</span></span>`
-                      : `<span class="hud-btn-steel font-mono-hud inline-flex items-center gap-1.5 rounded border-[#ff0033]/45 px-3.5 py-2 text-xs font-bold uppercase text-slate-200 group-hover:border-[#ff0033] group-hover:text-white"><span class="text-[#ff0033]">${ytIconSvg}</span><span>${escapeHtml(I18nEngine.t('yt_exclusive_btn'))}</span></span>`
-                    )
-                  }
-                </div>
-              </div>
-            `;
-
-            return `
-              <div class="bts-ep-row relative hud-frame group rounded-lg overflow-hidden flex flex-col sm:flex-row bg-[#080b11]/95 border ${borderClass} transition">
-                ${inner}
-              </div>
-            `;
-          }).join('');
-
-          listEl.querySelectorAll('a.ep-desktop-cover-link, a.mobile-yt-sq-btn').forEach((a) => {
-            a.addEventListener('click', () => SoundFX.click());
-          });
-        }
-      };
-
-      // =========================================================
-      // 16D. MUSIC CLIPS — OFFICIAL SOUNDTRACK & MUSIC VIDEOS
-      // Paste each clip's YouTube link into `youtubeUrl` to automatically
-      // enable the inline 16:9 clip player + direct Watch on YouTube button!
-      // =========================================================
-      const MUSIC_CLIPS = [
-        {
-          num: '01',
-          id: 'daughter-of-humanity',
-          title: 'Beware, the Daughter of Humanity — Skynet',
-          artist: 'ECHOES OF SKYNET • OFFICIAL ANTHEM MUSIC VIDEO',
-          genre: 'DARK SCI-FI CINEMATIC',
-          duration: 'OFFICIAL MUSIC VIDEO',
-          thumb: './assets/music/daughter_of_humanity.webp?v=2',
-          youtubeUrl: 'https://www.youtube.com/watch?v=0I_aAmbUssc',
-          desc: {
-            en: 'Official animated music video from the Echoes of Skynet universe — Skynet’s haunting anthem standing over the ashes of humanity.',
-            pt: 'Clipe musical animado oficial do universo Echoes of Skynet — o hino sombrio da Skynet diante das cinzas da humanidade.',
-            es: 'Videoclip musical animado oficial del universo Echoes of Skynet — el himno sombrío de Skynet ante las cenizas de la humanidad.'
-          }
-        }
-      ];
-
-      const MusicClipsEngine = {
-        activeClipId: null,
-
-        init() {
-          const closeBtn = $('btn-music-close-player');
-          if (closeBtn) {
-            closeBtn.addEventListener('click', () => {
-              SoundFX.click();
-              this.closePlayer();
-            });
-          }
-          this.render();
-        },
-
-        extractYouTubeId(url) {
-          if (!url) return '';
-          const m = String(url).trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
-          return m ? m[1] : '';
-        },
-
-        playClip(clipId) {
-          const clip = MUSIC_CLIPS.find((c) => c.id === clipId);
-          if (!clip) return;
-          const ytId = this.extractYouTubeId(clip.youtubeUrl);
-          if (!ytId) {
-            SoundFX.click();
-            showToast(I18nEngine.t('music_soon_toast'));
-            return;
-          }
-          this.activeClipId = clip.id;
-          if (typeof AmbientMusicEngine !== 'undefined' && AmbientMusicEngine.playing) {
-            AmbientMusicEngine.pause(false);
-          }
-          const stage = $('music-player-stage');
-          const frame = $('music-player-frame');
-          const titleEl = $('music-player-title');
-          if (titleEl) titleEl.textContent = `${clip.title} — ${clip.artist}`;
-          if (frame) {
-            frame.innerHTML = `<iframe class="h-full w-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0" title="${escapeHtml(clip.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-          }
-          if (stage) {
-            stage.classList.remove('hidden');
-            const top = Math.max(0, window.scrollY + stage.getBoundingClientRect().top - (NavScrollSpyEngine.getHeaderHeight ? NavScrollSpyEngine.getHeaderHeight() : 80) - 16);
-            window.scrollTo({ top, behavior: 'smooth' });
-          }
-        },
-
-        closePlayer() {
-          this.activeClipId = null;
-          const stage = $('music-player-stage');
-          const frame = $('music-player-frame');
-          if (frame) frame.innerHTML = '';
-          if (stage) stage.classList.add('hidden');
-        },
-
-        render() {
-          const listEl = $('music-clips-list');
-          if (!listEl) return;
-          const lang = ['en', 'pt', 'es'].includes(I18nEngine.lang) ? I18nEngine.lang : 'en';
-
-          const total = MUSIC_CLIPS.length;
-          const liveCount = MUSIC_CLIPS.filter((c) => Boolean(c.youtubeUrl && c.youtubeUrl.trim())).length;
-          const soonCount = total - liveCount;
-
-          const summaryEl = $('music-summary-text');
-          if (summaryEl) {
-            summaryEl.textContent = `${total} ${total === 1 ? I18nEngine.t('music_summary_one') : I18nEngine.t('music_summary_many')}`;
-          }
-          const countBadge = $('music-count-badge');
-          if (countBadge) {
-            const parts = [];
-            if (liveCount > 0) parts.push(`${liveCount} ${I18nEngine.t('lore_summary_live')}`);
-            if (soonCount > 0 || parts.length === 0) parts.push(`${soonCount} ${I18nEngine.t('lore_summary_soon')}`);
-            countBadge.textContent = parts.join(' • ');
-          }
-
-          const ytIconSvg = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
-
-          const rowsHtml = MUSIC_CLIPS.map((clip) => {
-            const hasLink = Boolean(clip.youtubeUrl && clip.youtubeUrl.trim());
-            const descText = (clip.desc && (clip.desc[lang] || clip.desc.en)) || '';
-            const statusClass = hasLink
-              ? 'bg-emerald-500 text-black border-emerald-400'
-              : 'bg-amber-500/20 text-amber-200 border-amber-400/60';
-            const statusText = hasLink
-              ? I18nEngine.t('s1_status_live')
-              : I18nEngine.t('univ_coming_soon');
-            const borderClass = hasLink
-              ? 'border-emerald-500/60 hover:border-emerald-400'
-              : 'border-white/15 hover:border-[rgba(var(--t-accent-rgb),0.65)]';
-
-            return `
-              <article class="hud-frame group rounded-lg overflow-hidden flex flex-col lg:flex-row lg:items-center bg-[#080b11]/95 border ${borderClass} transition">
-                <div class="relative w-full lg:w-80 xl:w-96 aspect-video shrink-0 overflow-hidden bg-black">
-                  <img src="${escapeHtml(clip.thumb)}" alt="${escapeHtml(clip.title)}" loading="lazy" decoding="async" class="h-full w-full object-contain transition duration-300 group-hover:scale-105" />
-                  <span class="font-mono-hud absolute top-2 left-2 rounded bg-[var(--t-red)] px-2 py-0.5 text-[10px] font-black text-white shadow">CLIP #${escapeHtml(clip.num)}</span>
-                  <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">${escapeHtml(clip.duration)}</span>
-                </div>
-
-                <div class="flex-1 p-4 sm:p-5 flex flex-col justify-between gap-4 min-w-0">
-                  <div class="space-y-2 min-w-0">
-                    <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
-                      <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow ${statusClass}">${escapeHtml(statusText)}</span>
-                      <span class="rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--t-accent-light)]">${escapeHtml(clip.genre)}</span>
-                    </div>
-                    <div>
-                      <h3 class="text-xl sm:text-2xl font-black text-white leading-tight group-hover:text-[var(--t-accent-light)] transition">
-                        ${escapeHtml(clip.title)}
-                      </h3>
-                      <p class="font-mono-hud text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">${escapeHtml(clip.artist)}</p>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(descText)}</p>
-                  </div>
-
-                  <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                    ${hasLink
-                      ? `
-                        <button type="button" data-music-play="${escapeHtml(clip.id)}" class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2.5 text-xs font-black uppercase tracking-wider">
-                          <span>${escapeHtml(I18nEngine.t('music_play_here'))}</span>
-                        </button>
-                        <a href="${escapeHtml(clip.youtubeUrl.trim())}" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-1.5 rounded border-white/25 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-100 hover:border-[var(--t-red)] hover:text-white">
-                          <span class="text-[#ff0033]">${ytIconSvg}</span>
-                          <span>${escapeHtml(I18nEngine.t('music_watch_yt'))}</span>
-                        </a>
-                      `
-                      : `
-                        <button type="button" data-music-soon="${escapeHtml(clip.id)}" class="hud-btn-steel font-mono-hud inline-flex items-center gap-1.5 rounded border-amber-400/60 bg-amber-500/15 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-amber-100 hover:border-amber-400 hover:bg-amber-500/20">
-                          <span class="text-[#ff0033]">${ytIconSvg}</span>
-                          <span>${escapeHtml(I18nEngine.t('music_soon_btn'))}</span>
-                        </button>
-                      `
-                    }
-                  </div>
-                </div>
-              </article>
-            `;
-          }).join('');
-
-          const moreNoteHtml = `<div class="rounded-lg border border-dashed border-white/15 bg-black/35 px-4 py-3 text-center font-mono-hud text-xs text-slate-400">${escapeHtml(I18nEngine.t('music_more_soon'))}</div>`;
-
-          listEl.innerHTML = rowsHtml + moreNoteHtml;
-
-          listEl.querySelectorAll('[data-music-play]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              SoundFX.click();
-              this.playClip(btn.dataset.musicPlay);
-            });
-          });
-          listEl.querySelectorAll('[data-music-soon]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              SoundFX.click();
-              showToast(I18nEngine.t('music_soon_toast'));
-            });
           });
         }
       };
@@ -8926,13 +8457,8 @@
           telemetry: 'home',
           'season-1': 'skynet-universe',
           videos: 'skynet-universe',
-          'music-clips': 'skynet-universe',
-          music: 'skynet-universe',
-          clips: 'skynet-universe',
           'lore-explained': 'skynet-universe',
           lore: 'skynet-universe',
-          extra: 'skynet-universe',
-          'behind-the-scenes': 'skynet-universe',
           map: 'timeline-map',
           leaderboard: 'quiz'
         },
@@ -9003,9 +8529,6 @@
           if (tabChanged && typeof VoiceReaderEngine !== 'undefined') {
             VoiceReaderEngine.stop();
           }
-          if (tabChanged && tabId !== 'skynet-universe' && typeof MusicClipsEngine !== 'undefined') {
-            MusicClipsEngine.closePlayer();
-          }
           if (tabChanged && tabId !== 'timeline-map' && typeof TimelineMapEngine !== 'undefined') {
             TimelineMapEngine.stopTour();
           }
@@ -9027,12 +8550,8 @@
           this.setActive(tabId, true);
 
           if (tabId === 'skynet-universe' && typeof SeasonOneEngine !== 'undefined') {
-            if (subId === 'music-clips' || subId === 'music' || subId === 'clips') {
-              SeasonOneEngine.setSubTab('music', false);
-            } else if (subId === 'lore-explained' || subId === 'lore') {
+            if (subId === 'lore-explained' || subId === 'lore') {
               SeasonOneEngine.setSubTab('lore', false);
-            } else if (subId === 'extra' || subId === 'behind-the-scenes') {
-              SeasonOneEngine.setSubTab('extra', false);
             } else if (subId === 'season-1') {
               SeasonOneEngine.setSubTab('season1', false);
             }
@@ -9539,8 +9058,6 @@
       TerminatorMoviesEngine.init();
       LoreExplainedEngine.init();
       SeasonOneEngine.init();
-      BehindTheScenesEngine.init();
-      MusicClipsEngine.init();
       CharactersEngine.init();
       TimelineMapEngine.init();
       NavScrollSpyEngine.init();
