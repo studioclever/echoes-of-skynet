@@ -8,7 +8,7 @@
   <meta name="description" content="Official Echoes of Skynet (@Echoes_of_Skynet) YouTube channel portal featuring a 10-scene cinematic background reel, live channel telemetry, featured video gallery, and interactive T-800 HUD Trivia Quiz." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Echoes of Skynet — Official Sci-Fi Universe Portal" />
-  <meta property="og:description" content="Season 1 films, Skynet Temporal War Map, Characters Codex, Skynet POV Lore & interactive T-800 Quiz by Clever Tales Studios." />
+  <meta property="og:description" content="Season 1 films, Skynet Temporal War Map, Characters Codex & interactive T-800 Quiz by Clever Tales Studios." />
   <meta property="og:image" content="https://studioclever.github.io/clever-tales-studios/assets/posters/poster_echoes_of_skynet.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="./assets/tailwind.min.css?v=16" />
@@ -1708,7 +1708,7 @@
           </a>
         </div>
 
-        <!-- Prominent Universe Sub-Navigation Bar: Season 1 | Season 2 | Lore Explained -->
+        <!-- Prominent Universe Sub-Navigation Bar: Season 1 | Season 2 -->
         <div id="universe-subtabs" role="tablist" aria-label="Echoes of Skynet Universe sections" class="flex flex-wrap items-center gap-2 sm:gap-2.5 rounded-xl border border-white/20 bg-[#070a10]/95 p-2 sm:p-2.5 font-mono-hud text-xs sm:text-sm shadow-lg">
           <button type="button" role="tab" aria-selected="true" data-universe-tab="season1" class="universe-subtab is-active flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-black uppercase tracking-wider">
             <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -1718,11 +1718,6 @@
           <button type="button" role="tab" aria-selected="false" data-universe-tab="season2" class="universe-subtab flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-black uppercase tracking-wider">
             <span data-i18n="univ_tab_s2">SEASON 2</span>
             <span class="rounded border border-white/20 bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-slate-300" data-i18n="univ_coming_soon">COMING SOON</span>
-          </button>
-          <span aria-hidden="true" class="hidden md:inline text-white/20 font-bold select-none px-0.5">|</span>
-          <button type="button" role="tab" aria-selected="false" data-universe-tab="lore" class="universe-subtab flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 font-black uppercase tracking-wider">
-            <span aria-hidden="true">📖</span>
-            <span data-i18n="lore_title">LORE EXPLAINED</span>
           </button>
         </div>
 
@@ -1772,26 +1767,6 @@
               </a>
             </div>
           </div>
-        </div>
-
-        <!-- SUB-PANEL 3: LORE EXPLAINED (INSIDE ECHOES UNIVERSE) -->
-        <div id="universe-panel-lore" class="hidden space-y-5">
-          <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 flex flex-wrap items-center justify-between gap-3 font-mono-hud text-xs">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-1 font-bold uppercase text-emerald-100">
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                <span data-i18n="lore_tab_all">ALL IN SEQUENCE</span>
-              </span>
-              <span class="inline-flex items-center gap-1.5 rounded-md border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 font-bold uppercase text-amber-100">
-                <span>🎬</span>
-                <span data-i18n="lore_spoilers_badge">⚠ SPOILERS • SKYNET POV SERIES</span>
-              </span>
-              <span id="lore-sequence-summary" class="text-slate-200 font-bold uppercase">8 EPISODES IN SEQUENCE • 12–20 MIN EACH</span>
-            </div>
-            <span id="lore-live-count-badge" class="rounded border border-[rgba(var(--t-accent-rgb),0.5)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 text-[var(--t-accent-light)] font-black uppercase">0 LIVE • 8 COMING SOON</span>
-          </div>
-
-          <div id="lore-videos-list" class="space-y-4"></div>
         </div>
       </section>
 
@@ -3641,7 +3616,6 @@
           if (typeof renderVideos === 'function') renderVideos();
           if (typeof SeasonOneEngine !== 'undefined') SeasonOneEngine.render();
           if (typeof TerminatorMoviesEngine !== 'undefined') TerminatorMoviesEngine.render();
-          if (typeof LoreExplainedEngine !== 'undefined') LoreExplainedEngine.render();
           if (typeof CharactersEngine !== 'undefined') CharactersEngine.render();
           if (typeof TimelineMapEngine !== 'undefined') TimelineMapEngine.render();
           if (typeof CommunityPulseEngine !== 'undefined') {
@@ -6387,319 +6361,6 @@
       };
 
       // =========================================================
-      // 15B. LORE EXPLAINED VIDEOS — SCALABLE MULTI-VIDEO MAP PER OFFICIAL FILM
-      // Add as many Lore Explained videos as you want inside any film's array
-      // (e.g., multiple deep-dive episodes for t1, t2, etc.) and paste each
-      // YouTube URL into `youtubeUrl` when published!
-      // =========================================================
-      const LORE_EXPLAINED_VIDEOS = {
-        t1: [
-          {
-            epCode: 'ARCHIVE 01 • ZERO HOUR',
-            status: 'released',
-            duration: '18:56',
-            thumb: './assets/lore_thumbs/lore_vid_t1.webp?v=2',
-            youtubeUrl: 'https://www.youtube.com/watch?v=BMgme_UqOUY',
-            title: {
-              en: 'MOVIE 1 LORE — ZERO HOUR (Why Skynet Really Attacked? • 1984 Lore File)',
-              pt: 'FILME 1 LORE — ZERO HOUR (Por Que a Skynet Realmente Atacou? • Arquivo 1984)',
-              es: 'PELÍCULA 1 LORE — ZERO HOUR (¿Por Qué Atacó Skynet? • Archivo 1984)'
-            },
-            povDesc: {
-              en: 'Archive 01 ("Zero Hour") — Skynet itself opens its classified 1984 tactical file (+ Behind the Scenes). Now live on YouTube!',
-              pt: 'Arquivo 01 ("Zero Hour") — A própria Skynet abre seu dossiê tático secreto de 1984 (+ Bastidores). Já está no ar no YouTube!',
-              es: 'Archivo 01 ("Zero Hour") — La propia Skynet abre su expediente táctico secreto de 1984 (+ Detrás de Cámaras). ¡Ya está disponible en YouTube!'
-            }
-          }
-        ],
-        t2: [
-          {
-            epCode: 'MOVIE 2 • LORE #01',
-            duration: '12–20 MIN',
-            thumb: './assets/lore_thumbs/lore_vid_t2.webp',
-            youtubeUrl: '',
-            title: {
-              en: 'MOVIE 2 LORE — SKYNET POINT OF VIEW',
-              pt: 'FILME 2 LORE — PONTO DE VISTA DA SKYNET',
-              es: 'PELÍCULA 2 LORE — PUNTO DE VISTA DE SKYNET'
-            },
-            povDesc: {
-              en: 'Why Skynet feared its own liquid-metal T-1000 prototype — and how the Resistance’s reprogrammed T-800 shattered its calculations.',
-              pt: 'Por que a própria Skynet temia o protótipo T-1000 de metal líquido — e como o T-800 reprogramado destruiu seus cálculos.',
-              es: 'Por qué la propia Skynet temía al prototipo T-1000 de metal líquido — y cómo el T-800 reprogramado rompió sus cálculos.'
-            }
-          }
-        ],
-        t3: [
-          {
-            epCode: 'MOVIE 3 • LORE #01',
-            duration: '12–20 MIN',
-            thumb: './assets/lore_thumbs/lore_vid_t3.webp',
-            youtubeUrl: '',
-            title: {
-              en: 'MOVIE 3 LORE — SKYNET POINT OF VIEW',
-              pt: 'FILME 3 LORE — PONTO DE VISTA DA SKYNET',
-              es: 'PELÍCULA 3 LORE — PUNTO DE VISTA DE SKYNET'
-            },
-            povDesc: {
-              en: 'How Skynet evolved into a distributed digital virus with no single core and deployed the anti-Terminator T-X to lock in Judgment Day.',
-              pt: 'Como a Skynet evoluiu para um vírus digital distribuído sem núcleo único e enviou a T-X para garantir o Dia do Julgamento.',
-              es: 'Cómo Skynet evolucionó a un virus digital distribuido sin núcleo único y envió a la T-X para asegurar el Día del Juicio.'
-            }
-          }
-        ],
-        t4: [
-          {
-            epCode: 'MOVIE 4 • LORE #01',
-            duration: '12–20 MIN',
-            thumb: './assets/lore_thumbs/lore_vid_t4.webp',
-            youtubeUrl: '',
-            title: {
-              en: 'MOVIE 4 LORE — SKYNET POINT OF VIEW',
-              pt: 'FILME 4 LORE — PONTO DE VISTA DA SKYNET',
-              es: 'PELÍCULA 4 LORE — PUNTO DE VISTA DE SKYNET'
-            },
-            povDesc: {
-              en: 'Inside Skynet Central in 2018: the Marcus Wright hybrid infiltration program, the early T-800 assembly line, and the trap built for John Connor.',
-              pt: 'Por dentro da Skynet Central em 2018: o experimento híbrido Marcus Wright, os primeiros T-800 e a armadilha montada para John Connor.',
-              es: 'Dentro de Skynet Central en 2018: el experimento híbrido Marcus Wright, los primeros T-800 y la trampa diseñada para John Connor.'
-            }
-          }
-        ],
-        t5: [
-          {
-            epCode: 'MOVIE 5 • LORE #01',
-            duration: '12–20 MIN',
-            thumb: './assets/lore_thumbs/lore_vid_t5.webp',
-            youtubeUrl: '',
-            title: {
-              en: 'MOVIE 5 LORE — SKYNET POINT OF VIEW',
-              pt: 'FILME 5 LORE — PONTO DE VISTA DA SKYNET',
-              es: 'PELÍCULA 5 LORE — PUNTO DE VISTA DE SKYNET'
-            },
-            povDesc: {
-              en: 'Skynet crosses timelines as T-5000, converts John Connor into the nanotech T-3000, and hides inside the global Genisys OS.',
-              pt: 'A Skynet atravessa linhas do tempo como T-5000, transforma John Connor no T-3000 e se disfarça no sistema global Genisys.',
-              es: 'Skynet cruza líneas temporales como T-5000, convierte a John Connor en el T-3000 y se oculta en el sistema Genisys.'
-            }
-          }
-        ],
-        t6: [
-          {
-            epCode: 'MOVIE 6 • LORE #01',
-            duration: '12–20 MIN',
-            thumb: './assets/lore_thumbs/lore_vid_t6.webp',
-            youtubeUrl: '',
-            title: {
-              en: 'MOVIE 6 LORE — SKYNET POINT OF VIEW',
-              pt: 'FILME 6 LORE — PONTO DE VISTA DA SKYNET',
-              es: 'PELÍCULA 6 LORE — PUNTO DE VISTA DE SKYNET'
-            },
-            povDesc: {
-              en: 'Even after Skynet’s erasure, why rogue AI always emerges — analyzing Legion, the Rev-9, and Carl’s unexpected evolution.',
-              pt: 'Mesmo após o fim da Skynet, por que uma IA rebelde sempre renasce — analisando a Legion, o Rev-9 e a evolução inesperada de Carl.',
-              es: 'Incluso tras el borrado de Skynet, por qué la IA rebelde siempre resurge — analizando Legion, el Rev-9 y la evolución de Carl.'
-            }
-          }
-        ],
-        tscc: [
-          {
-            epCode: 'TV SERIES • LORE #01',
-            duration: '12–20 MIN',
-            thumb: './assets/lore_thumbs/lore_vid_tscc.webp',
-            youtubeUrl: '',
-            title: {
-              en: 'TV SERIES LORE — SKYNET POINT OF VIEW',
-              pt: 'SÉRIE DE TV LORE — PONTO DE VISTA DA SKYNET',
-              es: 'SERIE TV LORE — PUNTO DE VISTA DE SKYNET'
-            },
-            povDesc: {
-              en: 'The hidden chess match of "The Turk", T-888 infiltrators, Cameron’s loyalty, and Catherine Weaver’s rogue liquid-metal faction.',
-              pt: 'O xadrez secreto de "The Turk", infiltradores T-888, a lealdade de Cameron e a facção rebelde de metal líquido de Catherine Weaver.',
-              es: 'El ajedrez secreto de "The Turk", infiltradores T-888, la lealtad de Cameron y la facción rebelde de Catherine Weaver.'
-            }
-          }
-        ],
-        tzero: [
-          {
-            epCode: 'ANIME • LORE #01',
-            duration: '12–20 MIN',
-            thumb: './assets/lore_thumbs/lore_vid_tzero.webp',
-            youtubeUrl: '',
-            title: {
-              en: 'ANIME LORE — SKYNET POINT OF VIEW',
-              pt: 'ANIME LORE — PONTO DE VISTA DA SKYNET',
-              es: 'ANIME LORE — PUNTO DE VISTA DE SKYNET'
-            },
-            povDesc: {
-              en: 'Tokyo 1997 from Skynet’s strategic lens: why rival AI Kokoro posed an existential threat to machine supremacy.',
-              pt: 'Tóquio 1997 sob a visão estratégica da Skynet: por que a IA rival Kokoro ameaçava a supremacia absoluta das máquinas.',
-              es: 'Tokio 1997 desde la visión estratégica de Skynet: por qué la IA rival Kokoro amenazaba su supremacía absoluta.'
-            }
-          }
-        ]
-      };
-
-      const LoreExplainedEngine = {
-        init() {
-          this.render();
-        },
-
-        getFilmVideos(filmId) {
-          const list = LORE_EXPLAINED_VIDEOS[filmId];
-          return Array.isArray(list) ? list : [];
-        },
-
-        getFilmTag(film, lang) {
-          if (film.num === 'TV') return lang === 'pt' ? 'SÉRIE DE TV' : (lang === 'es' ? 'SERIE DE TV' : 'TV SERIES');
-          if (film.num === 'ANIME') return 'ANIME';
-          const n = parseInt(film.num, 10);
-          if (lang === 'pt') return `FILME ${n}`;
-          if (lang === 'es') return `PELÍCULA ${n}`;
-          return `MOVIE ${n}`;
-        },
-
-        render() {
-          const listEl = $('lore-videos-list');
-          if (!listEl) return;
-          const lang = ['en', 'pt', 'es'].includes(I18nEngine.lang) ? I18nEngine.lang : 'en';
-
-          const allVideos = LORE_DOSSIERS.flatMap((film) => this.getFilmVideos(film.id));
-          const liveCount = allVideos.filter((vid) => Boolean(vid.youtubeUrl && vid.youtubeUrl.trim())).length;
-          const readyCount = allVideos.filter((vid) => !(vid.youtubeUrl && vid.youtubeUrl.trim()) && vid.status === 'scheduled').length;
-          const soonCount = allVideos.length - liveCount - readyCount;
-
-          const summaryEl = $('lore-sequence-summary');
-          if (summaryEl) {
-            summaryEl.textContent = `${allVideos.length} ${I18nEngine.t('lore_summary_seq')}`;
-          }
-
-          const countBadge = $('lore-live-count-badge');
-          if (countBadge) {
-            const parts = [];
-            if (liveCount > 0) parts.push(`${liveCount} ${I18nEngine.t('lore_summary_live')}`);
-            if (readyCount > 0) parts.push(`${readyCount} ${I18nEngine.t('lore_summary_ready')}`);
-            if (soonCount > 0 || parts.length === 0) parts.push(`${soonCount} ${I18nEngine.t('lore_summary_soon')}`);
-            countBadge.textContent = parts.join(' • ');
-          }
-
-          const ytIconSvg = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
-          const ytChannelSubUrl = ((config.links && config.links.youtube) || 'https://www.youtube.com/@Echoes_of_Skynet') + '?sub_confirmation=1';
-
-          listEl.innerHTML = LORE_DOSSIERS.map((film) => {
-            const posterSrc = LORE_ARTWORK[film.id] || ARTWORK[film.cover] || ARTWORK.hero;
-            const posterBadge = film.num === 'TV' || film.num === 'ANIME' ? film.num : `#${film.num}`;
-            const filmTag = this.getFilmTag(film, lang);
-            const loc = I18nEngine.getLore(film.id) || {};
-            const branchText = loc.branch || film.branch;
-            const videos = this.getFilmVideos(film.id);
-
-            const videosHtml = videos.map((vid) => {
-              const thumb = vid.thumb || posterSrc;
-              const titleText = (vid.title && (vid.title[lang] || vid.title.en)) || `${filmTag} LORE — SKYNET POINT OF VIEW`;
-              const descText = (vid.povDesc && (vid.povDesc[lang] || vid.povDesc.en)) || '';
-              const hasLink = Boolean(vid.youtubeUrl && vid.youtubeUrl.trim());
-              const isScheduled = !hasLink && vid.status === 'scheduled';
-              const relText = vid.releaseDate ? (vid.releaseDate[lang] || vid.releaseDate.en || '') : '';
-              const statusClass = hasLink
-                ? 'bg-emerald-500 text-black border-emerald-400'
-                : (isScheduled
-                  ? 'bg-emerald-500 text-black border-emerald-400'
-                  : 'bg-amber-500/20 text-amber-200 border-amber-400/60');
-              const statusText = hasLink
-                ? I18nEngine.t('s1_status_live')
-                : (isScheduled
-                  ? (relText || I18nEngine.t('s1_status_ready'))
-                  : I18nEngine.t('univ_coming_soon'));
-              const cardBorder = hasLink || isScheduled
-                ? 'border-emerald-500/60 hover:border-emerald-400'
-                : 'border-white/15 hover:border-amber-400/60';
-
-              const ytSqPlaySvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.8 6.8v10.4L17.8 12 8.8 6.8z"/></svg>';
-              const mobileRightAction = hasLink
-                ? `<a href="${escapeHtml(vid.youtubeUrl.trim())}" target="_blank" rel="noopener noreferrer" class="mobile-yt-sq-btn" aria-label="${escapeHtml(I18nEngine.t('univ_lore_watch_btn'))} — ${escapeHtml(titleText)}" title="${escapeHtml(I18nEngine.t('univ_lore_watch_btn'))}">${ytSqPlaySvg}</a>`
-                : `<span class="mobile-soon-badge">${escapeHtml(I18nEngine.t('univ_coming_soon'))}</span>`;
-              const targetUrl = hasLink ? vid.youtubeUrl.trim() : ytChannelSubUrl;
-
-              const videoInner = `
-                ${(hasLink || isScheduled) ? `<a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="ep-desktop-cover-link" aria-label="${escapeHtml(titleText)}"></a>` : ''}
-                <div class="relative w-full lg:w-64 xl:w-72 aspect-video shrink-0 overflow-hidden bg-black">
-                  <img src="${escapeHtml(thumb)}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-contain transition duration-300 group-hover:scale-105" />
-                  <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">${escapeHtml(vid.duration || '12–20 MIN')}</span>
-                </div>
-
-                <div class="flex-1 p-3.5 sm:p-4 flex flex-col justify-between gap-3 min-w-0">
-                  <div class="space-y-1.5 min-w-0">
-                    <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
-                      <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow ${statusClass}">${escapeHtml(statusText)}</span>
-                      <span class="rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--t-accent-light)]">${escapeHtml(I18nEngine.t('univ_lore_pov_tag'))}</span>
-                    </div>
-                    <h4 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
-                      ${escapeHtml(titleText)}
-                    </h4>
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(descText)}</p>
-                  </div>
-
-                  <div class="ep-desktop-cta pt-0.5">
-                    ${hasLink
-                      ? `<span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2 text-xs font-bold uppercase tracking-wider">${ytIconSvg}<span>${escapeHtml(I18nEngine.t('univ_lore_watch_btn'))}</span></span>`
-                      : (isScheduled
-                        ? `<span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2 text-xs font-bold uppercase tracking-wider">${ytIconSvg}<span>${escapeHtml(I18nEngine.t('lore_btn_scheduled'))}</span></span>`
-                        : `<button type="button" data-lore-soon="${escapeHtml(vid.epCode)}" class="hud-btn-steel font-mono-hud inline-flex items-center gap-1.5 rounded border-amber-400/60 bg-amber-500/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-100 hover:border-amber-400 hover:bg-amber-500/20"><span class="text-[#ff0033]">${ytIconSvg}</span><span>${escapeHtml(I18nEngine.t('univ_lore_soon_btn'))}</span></button>`
-                      )
-                    }
-                  </div>
-                  <div class="mobile-ep-action-row">${mobileRightAction}</div>
-                </div>
-              `;
-
-              return `
-                <div class="${(hasLink || isScheduled) ? 'season1-ep-row ' : ''}relative group rounded-lg overflow-hidden flex flex-col lg:flex-row lg:items-center bg-black/55 border ${cardBorder} transition">
-                  ${videoInner}
-                </div>
-              `;
-            }).join('');
-
-            return `
-              <article class="hud-frame rounded-lg overflow-hidden bg-[#080b11]/95 border border-white/15 flex flex-col md:flex-row">
-                <!-- LEFT: Official Franchise Poster (Vertical 2:3) -->
-                <div class="bg-black/90 p-3.5 sm:p-4 flex items-center justify-center border-b md:border-b-0 md:border-r border-white/10 md:w-52 shrink-0">
-                  <div class="relative w-36 sm:w-40 md:w-full aspect-[2/3] overflow-hidden rounded-lg border border-white/15 bg-black shadow-2xl">
-                    <img src="${escapeHtml(posterSrc)}" alt="${escapeHtml(film.title)} (${escapeHtml(film.year)}) official poster" loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
-                    <span class="font-mono-hud absolute top-2 left-2 rounded bg-[var(--t-red)] px-2 py-0.5 text-[11px] font-black text-white shadow">${escapeHtml(posterBadge)}</span>
-                    <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-2 py-0.5 text-[11px] font-bold text-white shadow">${escapeHtml(film.year)}</span>
-                    <span class="font-mono-hud absolute bottom-2 left-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[10px] font-bold text-slate-100 shadow">${escapeHtml(film.runtime)}</span>
-                  </div>
-                </div>
-
-                <!-- RIGHT: Official Film Title + Our Echoes of Skynet Lore Video(s) & YouTube Link -->
-                <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center gap-3.5 min-w-0">
-                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
-                    <div class="flex flex-wrap items-center gap-2 min-w-0">
-                      <span class="font-mono-hud rounded bg-[var(--t-red)] px-2 py-0.5 text-[11px] font-black uppercase text-white shadow">${escapeHtml(filmTag)}</span>
-                      <h3 class="text-lg sm:text-xl font-black text-white leading-tight">${escapeHtml(film.title)} <span class="text-slate-400 font-bold">(${escapeHtml(film.year)})</span></h3>
-                    </div>
-                    <span class="font-mono-hud text-[11px] font-bold uppercase tracking-wider text-[var(--t-accent-light)]">${escapeHtml(branchText)}</span>
-                  </div>
-
-                  <div class="space-y-3">
-                    ${videosHtml}
-                  </div>
-                </div>
-              </article>
-            `;
-          }).join('');
-
-          listEl.querySelectorAll('[data-lore-soon]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              SoundFX.click();
-              showToast(I18nEngine.t('lore_pov_soon_toast'));
-            });
-          });
-        }
-      };
-
-      // =========================================================
       // 16A-2. COMMUNITY PULSE — GLOBAL VISITOR COUNTER & FACTION VOTE
       // =========================================================
       const CommunityPulseEngine = {
@@ -7277,7 +6938,7 @@
         activeSubTab: 'season1',
 
         setSubTab(tabId, announce = false) {
-          const allTabs = ['season1', 'season2', 'lore'];
+          const allTabs = ['season1', 'season2'];
           const valid = allTabs.includes(tabId) ? tabId : 'season1';
           this.activeSubTab = valid;
           if (announce) SoundFX.click();
@@ -8457,8 +8118,6 @@
           telemetry: 'home',
           'season-1': 'skynet-universe',
           videos: 'skynet-universe',
-          'lore-explained': 'skynet-universe',
-          lore: 'skynet-universe',
           map: 'timeline-map',
           leaderboard: 'quiz'
         },
@@ -8550,9 +8209,7 @@
           this.setActive(tabId, true);
 
           if (tabId === 'skynet-universe' && typeof SeasonOneEngine !== 'undefined') {
-            if (subId === 'lore-explained' || subId === 'lore') {
-              SeasonOneEngine.setSubTab('lore', false);
-            } else if (subId === 'season-1') {
+            if (subId === 'season-1') {
               SeasonOneEngine.setSubTab('season1', false);
             }
           }
@@ -9056,7 +8713,6 @@
       ReelEngine.syncLabels();
       CommunityPulseEngine.init();
       TerminatorMoviesEngine.init();
-      LoreExplainedEngine.init();
       SeasonOneEngine.init();
       CharactersEngine.init();
       TimelineMapEngine.init();
