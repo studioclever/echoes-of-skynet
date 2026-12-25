@@ -1739,10 +1739,9 @@
       </section>
 
       <!-- SECTION 1B: PC / TV ONLY — INTERACTIVE TERMINATOR TIMELINE & TEMPORAL JUMP MAP -->
-      <section id="timeline-map" data-tab-panel="timeline-map" class="hidden map-desktop-only scroll-mt-20 space-y-5">
+      <section id="timeline-map" data-tab-panel="timeline-map" class="hidden map-desktop-only scroll-mt-20 space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="space-y-1">
-            <p data-i18n="map_eyebrow" class="font-mono-hud text-xs font-bold uppercase tracking-[0.18em] text-[var(--t-red)]">// MULTIVERSE CHRONOLOGY • 66M BC → 1944 → 2026 → 2029–2036 → BEYOND TIME</p>
             <h2 data-i18n="map_title" class="text-2xl sm:text-4xl font-black uppercase tracking-tight text-white">SKYNET TEMPORAL WAR MAP</h2>
             <p data-i18n="map_hint" class="text-xs sm:text-sm text-slate-300">Hover or click any temporal node to inspect the film summary, time-jump coordinates, threat dossier &amp; YouTube link.</p>
           </div>
@@ -1753,41 +1752,8 @@
           </div>
         </div>
 
-        <!-- Era & Time-Jump Filter Bar -->
-        <div id="eos-map-era-filters" class="flex flex-wrap items-center justify-between gap-2 font-mono-hud">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" data-era-filter="all" class="eos-era-pill is-active">
-              <span>🗺️</span>
-              <span data-i18n="map_filter_all">FULL SAGA (11)</span>
-            </button>
-            <button type="button" data-era-filter="future" class="eos-era-pill">
-              <span>🔥</span>
-              <span data-i18n="map_filter_future">FUTURE WAR 2029–2036 (6)</span>
-            </button>
-            <button type="button" data-era-filter="jumps" class="eos-era-pill">
-              <span>⚡</span>
-              <span data-i18n="map_filter_jumps">TIME JUMPS: 66M BC • 1944 • 2026 (3)</span>
-            </button>
-            <button type="button" data-era-filter="cosmic" class="eos-era-pill">
-              <span>🌌</span>
-              <span data-i18n="map_filter_cosmic">COSMIC &amp; CONVERGENCE (2)</span>
-            </button>
-          </div>
-          <span class="hidden xl:inline text-[10px] font-bold text-sky-300/85 tracking-widest uppercase" data-i18n="map_legend_note">⚡ CYAN ARCS = TIME JUMPS • RED = FUTURE WAR • VIOLET = MULTIVERSE</span>
-        </div>
-
         <!-- Grand Widescreen Skynet Tactical War-Table (PC & Smart TV) -->
-        <div class="hud-frame rounded-xl p-3 sm:p-4 space-y-3.5 bg-[#060911]/95">
-          <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-[10px] font-bold px-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span data-i18n="map_leg_live" class="inline-flex items-center gap-1.5 rounded border border-emerald-400/55 bg-emerald-950/65 px-2.5 py-0.5 text-emerald-200">● 00 TRAILER • LIVE ON YOUTUBE</span>
-              <span data-i18n="map_leg_future" class="inline-flex items-center gap-1.5 rounded border border-red-400/55 bg-red-950/60 px-2.5 py-0.5 text-red-200">🔥 2029–2036 • FUTURE WAR</span>
-              <span data-i18n="map_leg_jump" class="inline-flex items-center gap-1.5 rounded border border-sky-400/55 bg-sky-950/60 px-2.5 py-0.5 text-sky-200">⚡ TEMPORAL JUMPS (66M BC / 1944 / 2026)</span>
-              <span data-i18n="map_leg_cosmic" class="inline-flex items-center gap-1.5 rounded border border-purple-400/55 bg-purple-950/60 px-2.5 py-0.5 text-purple-200">🌌 BEYOND TIME • CONVERGENCE</span>
-            </div>
-            <span class="hidden lg:inline text-slate-400 tracking-widest uppercase">SKYNET CHRONO-GRID // S1</span>
-          </div>
-
+        <div class="hud-frame rounded-xl p-2.5 sm:p-3 bg-[#060911]/95">
           <!-- Full-Width 16:9 Interactive Tactical Chrono-Map Stage -->
           <div id="eos-map-stage" class="eos-map-stage">
             <img src="./assets/eos_timeline_map.webp" alt="Echoes of Skynet Interactive Temporal War Map" class="eos-map-img" loading="lazy" decoding="async" />
@@ -1797,9 +1763,6 @@
             <!-- Pinned Episode HUD Card + Companion Threat/Challenge Card inside Top-Left Radar Quadrant -->
             <div id="eos-map-overlay-card"></div>
           </div>
-
-          <!-- Quick 11-Film Chronology Strip (Exact Sequence Order with Years) -->
-          <div id="eos-map-strip" class="flex items-center gap-1.5 overflow-x-auto pb-1 font-mono-hud text-[10.5px] font-bold"></div>
         </div>
       </section>
 
