@@ -1543,10 +1543,6 @@
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="text-[var(--t-red)] font-semibold">SYS.OPTICS // ONLINE</span>
               <span id="hero-handle-display" class="hidden sm:inline text-slate-400">@Echoes_of_Skynet</span>
-              <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/45 bg-amber-950/55 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200">
-                <span class="h-1.5 w-1.5 rounded-full bg-amber-300 animate-pulse"></span>
-                <span data-i18n="dev_badge">SITE UNDER DEVELOPMENT</span>
-              </span>
             </div>
             <div class="flex items-center gap-2.5 shrink-0">
               <button id="btn-track-next" type="button" class="inline-flex items-center gap-1.5 rounded border border-white/20 bg-black/60 px-2.5 py-0.5 text-[10px] font-bold text-slate-200 hover:border-[var(--t-accent)] hover:text-white transition cursor-pointer" title="Next soundtrack">
@@ -1691,13 +1687,7 @@
       <section id="skynet-universe" data-tab-panel="skynet-universe" class="hidden scroll-mt-20 space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <p data-i18n="s1_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// ORIGINAL AI CINEMA SERIES • BY @ECHOES_OF_SKYNET</p>
-              <a href="https://www.youtube.com/channel/UCkrctyUi_Yg1xwNfLIIw5yQ" target="_blank" rel="noopener noreferrer" class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-[#ff0033]/60 bg-[#ff0033]/15 px-2.5 py-0.5 text-[11px] font-black uppercase text-white hover:bg-[#ff0033] transition">
-                <svg class="h-3.5 w-3.5 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-                <span data-i18n="yt_exclusive_badge">EXCLUSIVE ON YOUTUBE ONLY</span>
-              </a>
-            </div>
+            <p data-i18n="s1_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// ORIGINAL AI CINEMA SERIES • BY @ECHOES_OF_SKYNET</p>
             <h2 data-i18n="s1_title" class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">ECHOES OF SKYNET UNIVERSE</h2>
             <p data-i18n="s1_subtitle" class="text-sm text-slate-300 max-w-3xl">Our original cinematic sci-fi saga created exclusively for YouTube — completely separate from the official Hollywood movies.</p>
           </div>
@@ -2247,7 +2237,6 @@
       <div class="mx-auto max-w-6xl px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-hud text-[11px] text-slate-300">
         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
           <span><span id="footer-brand-name" class="text-white font-semibold">ECHOES OF SKYNET</span> • <span data-i18n="footer_quote">"NO FATE BUT WHAT WE MAKE"</span></span>
-          <span class="inline-flex items-center rounded-full border border-amber-400/40 bg-amber-950/50 px-2.5 py-0.5 text-[10px] font-bold text-amber-200" data-i18n="dev_footer">⚙️ Site under active development</span>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-4">
           <a href="https://studioclever.github.io/clever-tales-studios/" class="hover:text-white transition" data-i18n="footer_back">← Back to Studios Hub</a>
@@ -6556,7 +6545,7 @@
           status: 'live',
           progress: 100,
           duration: '5:28',
-          releaseDate: { en: 'LIVE NOW • DEC 25', pt: 'NO AR • 25 DEZ', es: 'EN VIVO • 25 DIC' },
+          releaseDate: { en: 'DEC 25, 2026', pt: '25 DEZ 2026', es: '25 DIC 2026' },
           cover: 'u_film0',
           youtubeUrl: 'https://youtu.be/F0MTl8jCmAs',
           title: {
@@ -6851,6 +6840,10 @@
               ? `<a href="${escapeHtml(ep.youtubeUrl.trim())}" target="_blank" rel="noopener noreferrer" class="mobile-yt-sq-btn" aria-label="${escapeHtml(I18nEngine.t('s1_btn_watch'))} — ${escapeHtml(titleText)}" title="${escapeHtml(I18nEngine.t('s1_btn_watch'))}">${ytSqPlaySvg}</a>`
               : `<span class="mobile-soon-badge">${escapeHtml(I18nEngine.t('univ_coming_soon'))}</span>`;
 
+            const normBadge = badgeText.replace(/^[^A-Za-z0-9À-ÿ]+/, '').trim().toLowerCase();
+            const normRel = relText.trim().toLowerCase();
+            const showRelPill = Boolean(relText && normRel !== normBadge);
+
             const inner = `
               <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="ep-desktop-cover-link" aria-label="${escapeHtml(titleText)}"></a>
               <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black">
@@ -6863,25 +6856,13 @@
                   <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
                     <span class="rounded px-2 py-0.5 text-[10px] font-black shadow ${codeBadgeClass}">${escapeHtml(ep.code)}</span>
                     <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow ${badgeClass}">${escapeHtml(badgeText)}</span>
-                    ${relText ? `<span class="rounded border ${isLive ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100' : 'border-white/20 bg-white/10 text-slate-200'} px-2 py-0.5 text-[10px] font-bold uppercase">${escapeHtml(relText)}</span>` : ''}
+                    ${showRelPill ? `<span class="rounded border ${isLive ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100' : 'border-white/20 bg-white/10 text-slate-200'} px-2 py-0.5 text-[10px] font-bold uppercase">${escapeHtml(relText)}</span>` : ''}
                   </div>
                   <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
                     ${escapeHtml(titleText)}
                   </h3>
                   <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(descText)}</p>
-                  ${pct > 0 ? `
-                    <div class="flex items-center gap-2.5 pt-0.5">
-                      <div class="flex items-center gap-2.5 flex-1 max-w-xs">
-                        <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
-                          <div class="h-full ${barClass}" style="width: ${pct}%;"></div>
-                        </div>
-                        <span class="font-mono-hud text-[11px] font-bold text-slate-300">${pct}%</span>
-                      </div>
-                      ${mobileRightAction}
-                    </div>
-                  ` : `
-                    <div class="mobile-ep-action-row">${mobileRightAction}</div>
-                  `}
+                  <div class="mobile-ep-action-row">${mobileRightAction}</div>
                 </div>
 
                 <div class="ep-desktop-cta shrink-0">
